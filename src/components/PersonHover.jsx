@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { HoverCard, HoverCardTrigger, HoverCardContent } from "@/components/ui/hover-card";
 import UserAvatar from "@/components/UserAvatar";
 import { useProfile } from "@/hooks/useProfile";
+import { t } from "@/lib/i18n";
 
 /**
  * Persona clicable + ventana flotante con vista previa de su perfil.
@@ -16,7 +17,7 @@ import { useProfile } from "@/hooks/useProfile";
 export default function PersonHover({ userId, profile: preloaded, name, size = "sm", preview = true, className, children }) {
   const fetched = useProfile(userId);
   const profile = preloaded || fetched;
-  const displayName = profile?.full_name || name || "Persona del ecosistema";
+  const displayName = profile?.full_name || name || t("personHover.defaultName");
 
   const trigger = children || (
     <span className="inline-flex items-center gap-2 min-w-0">
@@ -54,7 +55,7 @@ export default function PersonHover({ userId, profile: preloaded, name, size = "
           <p className="px-4 pb-3 text-sm text-muted-foreground line-clamp-3">{profile.bio}</p>
         )}
         <div className="px-4 py-2.5 border-t border-border bg-secondary/40 flex items-center justify-between">
-          <span className="text-xs text-muted-foreground">Ver perfil</span>
+          <span className="text-xs text-muted-foreground">{t("personHover.viewProfile")}</span>
           <ArrowUpRight className="w-4 h-4 text-accent" />
         </div>
       </HoverCardContent>

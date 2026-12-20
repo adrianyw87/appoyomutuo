@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getSupabase } from "@/api/supabase/browser";
 import { isMockMode } from "@/api/mock/enabled";
+import { t } from "@/lib/i18n";
 
 /** Completa OAuth / magic link de Supabase y redirige a returnTo. */
 export default function AuthCallback() {
@@ -28,7 +29,7 @@ export default function AuthCallback() {
           const { data, error: sessionError } = await sb.auth.getSession();
           if (sessionError) throw sessionError;
           if (!data.session) {
-            throw new Error("No se pudo completar el inicio de sesión");
+            throw new Error(t("auth.callback.noSession"));
           }
         }
 
@@ -42,7 +43,7 @@ export default function AuthCallback() {
         if (cancelled) return;
         navigate(returnTo.startsWith("/") ? returnTo : "/", { replace: true });
       } catch (err) {
-        if (!cancelled) setError(err.message || "Error de autenticación");
+        if (!cancelled) setError(err.message || t("auth.callback.error"));
       }
     })();
 
@@ -56,8 +57,7 @@ export default function AuthCallback() {
       <div className="fixed inset-0 flex flex-col items-center justify-center gap-4 p-6">
         <p className="text-destructive text-sm">{error}</p>
         <a href="/login" className="text-primary underline text-sm">
-          Volver al login
-        </a>
+          {t("auth.callback.backToLogin")}        </a>
       </div>
     );
   }

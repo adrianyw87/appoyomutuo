@@ -4,6 +4,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Link } from "react-router-dom";
 import { areaMeta, statusMeta } from "@/lib/appData";
+import { t } from "@/lib/i18n";
 
 function makeIcon(color) {
   const html = `
@@ -74,7 +75,7 @@ export default function MapView({ projects }) {
                     className="inline-flex items-center gap-1 text-xs font-medium pt-1"
                     style={{ color: "#1C2859" }}
                   >
-                    Ver proyecto →
+                    {t("mapView.viewProject")}
                   </Link>
                 </div>
               </Popup>

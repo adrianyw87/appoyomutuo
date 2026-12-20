@@ -1,5 +1,6 @@
 import React from "react";
 import { Puzzle } from "lucide-react";
+import { t } from "@/lib/i18n";
 
 /**
  * Conteo de personas como mini-piezas de puzle (estilo logo).
@@ -32,7 +33,7 @@ export default function MiniPuzzleCount({ joined = 0, needed = 0, accent, runnin
         {joined}/{needed}
       </span>
       <span className="text-xs font-medium" style={{ color: complete ? "#059669" : accent }}>
-        {complete ? "completo" : `faltan ${remaining}`}
+        {complete ? t("miniPuzzle.complete") : t("miniPuzzle.remaining", { remaining })}
       </span>
     </div>
   );

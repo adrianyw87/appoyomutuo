@@ -9,6 +9,7 @@ import HowItWorks from "@/components/HowItWorks";
 import Reveal from "@/components/Reveal";
 import ProjectSection from "@/components/ProjectSection";
 import { isPublicProject } from "@/lib/moderation";
+import { t } from "@/lib/i18n";
 
 export default function Home() {
   const [projects, setProjects] = useState([]);
@@ -45,13 +46,12 @@ export default function Home() {
             transition={{ duration: 0.7 }}
           >
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] text-balance mb-6">
-              App social de proyectos colectivos
-              <span className="block text-muted-foreground">porque la gente que las quiere</span>
-              <span className="block text-accent">no se encuentra.</span>
+              {t("home.hero.titleLine1")}
+              <span className="block text-muted-foreground">{t("home.hero.titleLine2")}</span>
+              <span className="block text-accent">{t("home.hero.titleLine3")}</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-md mb-8 text-balance">
-              Personas organizándose para cubrir necesidades cotidianas sin depender
-              de grandes empresas. Somos piezas que unidas pueden más.
+              {t("home.hero.description")}
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -59,13 +59,13 @@ export default function Home() {
                 className="ui-cta group inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-3 rounded-md font-medium piece-cut"
               >
                 <RadarIcon className="w-4 h-4 transition-transform group-hover:rotate-12 group-hover:scale-110" />
-                Ver qué podría existir aquí
+                {t("home.hero.ctaRadar")}
               </Link>
               <Link
                 to="/crear"
                 className="ui-cta group inline-flex items-center gap-2 border border-primary text-primary px-5 py-3 rounded-md font-medium hover:bg-primary hover:text-primary-foreground"
               >
-                Lanzar una idea
+                {t("home.hero.ctaCreate")}
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
@@ -91,8 +91,8 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="font-heading text-2xl sm:text-3xl font-medium leading-snug text-balance"
           >
-            “La gente no es conformista.
-            <span className="block text-primary-foreground/60">Simplemente no tiene alternativas prácticas.”</span>
+            {t("home.principle.line1")}
+            <span className="block text-primary-foreground/60">{t("home.principle.line2")}</span>
           </motion.blockquote>
         </div>
       </section>
@@ -100,10 +100,9 @@ export default function Home() {
       {/* CÓMO FUNCIONA */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
         <Reveal>
-          <h2 className="font-heading text-2xl font-semibold mb-2">No me comprometo a algo imposible.</h2>
+          <h2 className="font-heading text-2xl font-semibold mb-2">{t("home.commitment.title")}</h2>
           <p className="text-muted-foreground mb-10 max-w-xl">
-            Me comprometo si se dan las condiciones. El proyecto no existe hasta
-            alcanzar masa crítica — y eso se ve claro desde el primer momento.
+            {t("home.commitment.description")}
           </p>
         </Reveal>
         <HowItWorks />
@@ -111,26 +110,26 @@ export default function Home() {
 
       {/* A PUNTO DE ACTIVARSE */}
       <ProjectSection
-        title="A punto de activarse"
-        subtitle="Están a una pieza de cobrar vida. Tal vez la que falta seas tú."
-        linkLabel="Ver en el radar"
+        title={t("home.sections.near.title")}
+        subtitle={t("home.sections.near.subtitle")}
+        linkLabel={t("home.sections.near.link")}
         projects={near}
         loading={loading}
       />
 
       {/* YA FUNCIONANDO */}
       <ProjectSection
-        title="Ya funcionando"
-        subtitle="Proyectos que alcanzaron su masa crítica y hoy son reales."
-        linkLabel="Ver en el radar"
+        title={t("home.sections.running.title")}
+        subtitle={t("home.sections.running.subtitle")}
+        linkLabel={t("home.sections.running.link")}
         projects={running}
         loading={loading}
       />
 
       {/* POSIBILIDADES RECIENTES */}
       <ProjectSection
-        title="Posibilidades en movimiento"
-        subtitle="Esto no está terminado. Está ocurriendo."
+        title={t("home.sections.recent.title")}
+        subtitle={t("home.sections.recent.subtitle")}
         projects={recent}
         loading={loading}
       />
@@ -142,16 +141,16 @@ export default function Home() {
             <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-accent/20 blur-3xl" />
             <div className="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-accent/10 blur-3xl" />
             <p className="relative font-heading text-2xl sm:text-3xl font-semibold leading-snug text-balance mb-3">
-              ¿Qué necesita existir en tu barrio?
+              {t("home.cta.title")}
             </p>
             <p className="relative text-primary-foreground/70 max-w-md mx-auto mb-7 text-balance">
-              No tienes que hacerlo sola. Lanza la idea y deja que las piezas se encuentren.
+              {t("home.cta.description")}
             </p>
             <Link
               to="/crear"
               className="ui-cta group relative inline-flex items-center gap-2 bg-accent text-accent-foreground px-6 py-3 rounded-md font-medium"
             >
-              Lanzar una idea
+              {t("home.cta.button")}
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>

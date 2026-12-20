@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import TaskBoard from "@/components/workspace/TaskBoard";
 import AnnouncementBoard from "@/components/workspace/AnnouncementBoard";
 import ProjectChat from "@/components/workspace/ProjectChat";
+import { t } from "@/lib/i18n";
 
 function Field({ label, value }) {
   if (!value) return null;
@@ -118,21 +119,21 @@ function ProjectFicha({ project, isOwner, onEdit, onDeleted }) {
         </div>
         {project.template_name && (
           <span className="text-xs text-muted-foreground">
-            Plantilla: {project.template_name}
+            {t("workspaceFicha.template", { name: project.template_name })}
           </span>
         )}
       </div>
 
       <div>
-        <p className="text-xs text-muted-foreground mb-1">¿Qué necesidad cubre?</p>
+        <p className="text-xs text-muted-foreground mb-1">{t("workspaceFicha.descriptionLabel")}</p>
         <p className="text-sm text-foreground whitespace-pre-wrap break-words leading-relaxed">
-          {project.description || "Sin descripción"}
+          {project.description || t("workspaceFicha.descriptionEmpty")}
         </p>
       </div>
 
       {project.created_by_id && (
         <div className="p-3 rounded-md bg-secondary/40">
-          <p className="text-xs text-muted-foreground mb-1.5">Lanzado por</p>
+          <p className="text-xs text-muted-foreground mb-1.5">{t("workspaceFicha.launchedBy")}</p>
           <PersonHover
             userId={project.created_by_id}
             profile={creator}
@@ -142,7 +143,7 @@ function ProjectFicha({ project, isOwner, onEdit, onDeleted }) {
           >
             <UserAvatar profile={creator} name={creator?.full_name} size="sm" />
             <span className="text-sm font-medium truncate">
-              {creator?.full_name || "Una persona del ecosistema"}
+              {creator?.full_name || t("workspaceFicha.anonymousCreator")}
             </span>
           </PersonHover>
         </div>
@@ -151,12 +152,12 @@ function ProjectFicha({ project, isOwner, onEdit, onDeleted }) {
       <div>
         <div className="flex items-center justify-between text-sm mb-2">
           <span className="flex items-center gap-1.5 font-medium">
-            <Users className="w-4 h-4" /> {joined} de {needed} piezas
+            <Users className="w-4 h-4" /> {t("workspaceFicha.pieces", { joined, needed })}
           </span>
           {remaining > 0 ? (
-            <span className="text-accent font-medium">faltan {remaining}</span>
+            <span className="text-accent font-medium">{t("workspaceFicha.remaining", { remaining })}</span>
           ) : (
-            <span className="text-emerald-600 font-medium">masa crítica alcanzada</span>
+            <span className="text-emerald-600 font-medium">{t("workspaceFicha.criticalMass")}</span>
           )}
         </div>
         <div className="h-2 rounded-full bg-muted overflow-hidden">
@@ -170,9 +171,7 @@ function ProjectFicha({ project, isOwner, onEdit, onDeleted }) {
       {memberships.length > 0 && (
         <div>
           <p className="text-xs text-muted-foreground mb-2">
-            {memberships.length}{" "}
-            {memberships.length === 1 ? "persona se ha sumado" : "personas se han sumado"}
-          </p>
+            {t(memberships.length === 1 ? "workspaceFicha.members.one" : "workspaceFicha.members.other", { count: memberships.length })}          </p>
           <div className="flex flex-wrap gap-2">
             {memberships.map((m) => (
               <PersonHover
@@ -192,46 +191,46 @@ function ProjectFicha({ project, isOwner, onEdit, onDeleted }) {
         <div className="flex items-start gap-2">
           <MapPin className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
           <div>
-            <p className="text-xs text-muted-foreground">Barrio / zona</p>
-            <p className="font-medium">{project.neighborhood || "Sin especificar"}</p>
+            <p className="text-xs text-muted-foreground">{t("workspaceFicha.neighborhood")}</p>
+            <p className="font-medium">{project.neighborhood || t("workspaceFicha.neighborhoodEmpty")}</p>
           </div>
         </div>
         <div className="flex items-start gap-2">
           <Home className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
           <div>
-            <p className="text-xs text-muted-foreground">Dirección</p>
-            <p className="font-medium">{project.address || "No indicada"}</p>
+            <p className="text-xs text-muted-foreground">{t("workspaceFicha.address")}</p>
+            <p className="font-medium">{project.address || t("workspaceFicha.addressEmpty")}</p>
           </div>
         </div>
         <div className="flex items-start gap-2">
           <ContribIcon className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
           <div>
-            <p className="text-xs text-muted-foreground">Tipo de aporte</p>
+            <p className="text-xs text-muted-foreground">{t("workspaceFicha.contribution")}</p>
             <p className="font-medium">{contrib.label}</p>
           </div>
         </div>
         <div className="flex items-start gap-2">
           <MapPin className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
           <div>
-            <p className="text-xs text-muted-foreground">Ubicación (resumen)</p>
-            <p className="font-medium">{project.location || "—"}</p>
+            <p className="text-xs text-muted-foreground">{t("workspaceFicha.locationSummary")}</p>
+            <p className="font-medium">{project.location || t("workspaceFicha.locationEmpty")}</p>
           </div>
         </div>
       </div>
 
       {(project.lat != null && project.lng != null) && (
         <p className="text-xs text-muted-foreground">
-          Coordenadas: {Number(project.lat).toFixed(5)}, {Number(project.lng).toFixed(5)}
+          {t("workspaceFicha.coordinates", { lat: Number(project.lat).toFixed(5), lng: Number(project.lng).toFixed(5) })}
         </p>
       )}
 
       <div className="space-y-4 border-t border-dashed border-border pt-4">
-        <Field label="Qué hace falta para existir" value={project.what_needed} />
-        <Field label="Condiciones para activarse" value={project.conditions} />
-        <Field label="Qué pasará si se activa" value={project.what_happens} />
+        <Field label={t("workspaceFicha.whatNeeded")} value={project.what_needed} />
+        <Field label={t("workspaceFicha.conditions")} value={project.conditions} />
+        <Field label={t("workspaceFicha.whatHappens")} value={project.what_happens} />
         {project.info_pdf_url ? (
           <div>
-            <p className="text-sm font-medium mb-1">Documento informativo</p>
+            <p className="text-sm font-medium mb-1">{t("workspaceFicha.pdfTitle")}</p>
             <a
               href={project.info_pdf_url}
               target="_blank"
@@ -239,17 +238,16 @@ function ProjectFicha({ project, isOwner, onEdit, onDeleted }) {
               className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
             >
               <FileText className="w-4 h-4" />
-              Descargar PDF
-            </a>
+              {t("workspaceFicha.pdfDownload")}            </a>
           </div>
         ) : (
           <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-            <FileText className="w-3.5 h-3.5" /> Sin PDF informativo
+            <FileText className="w-3.5 h-3.5" /> {t("workspaceFicha.noPdf")}
           </p>
         )}
         {!project.image_url && (
           <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-            <ImageIcon className="w-3.5 h-3.5" /> Sin foto de proyecto
+            <ImageIcon className="w-3.5 h-3.5" /> {t("workspaceFicha.noPhoto")}
           </p>
         )}
       </div>
@@ -259,8 +257,7 @@ function ProjectFicha({ project, isOwner, onEdit, onDeleted }) {
           to={`/proyectos/${project.id}`}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
         >
-          Abrir ficha pública
-          <ExternalLink className="w-3.5 h-3.5" />
+          {t("workspaceFicha.openPublic")}          <ExternalLink className="w-3.5 h-3.5" />
         </Link>
 
         {isOwner && (
@@ -274,8 +271,7 @@ function ProjectFicha({ project, isOwner, onEdit, onDeleted }) {
                 className="border-primary text-primary"
               >
                 <Pencil className="w-3.5 h-3.5 mr-1.5" />
-                Editar
-              </Button>
+                {t("workspaceFicha.edit")}              </Button>
             )}
             <Button
               type="button"
@@ -290,7 +286,7 @@ function ProjectFicha({ project, isOwner, onEdit, onDeleted }) {
               ) : (
                 <Trash2 className="w-3.5 h-3.5 mr-1.5" />
               )}
-              {confirmDelete ? "Confirmar" : "Eliminar proyecto"}
+              {confirmDelete ? t("workspaceFicha.confirmDelete") : t("workspaceFicha.delete")}
             </Button>
           </div>
         )}
@@ -332,26 +328,22 @@ export default function ProjectWorkspaceDialog({ project, open, onOpenChange, on
               value="ficha"
               className="text-primary-foreground/75 data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow"
             >
-              Ficha
-            </TabsTrigger>
+              {t("workspaceDialog.tabs.ficha")}            </TabsTrigger>
             <TabsTrigger
               value="tareas"
               className="text-primary-foreground/75 data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow"
             >
-              Tareas
-            </TabsTrigger>
+              {t("workspaceDialog.tabs.tareas")}            </TabsTrigger>
             <TabsTrigger
               value="anuncios"
               className="text-primary-foreground/75 data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow"
             >
-              Anuncios
-            </TabsTrigger>
+              {t("workspaceDialog.tabs.anuncios")}            </TabsTrigger>
             <TabsTrigger
               value="chat"
               className="text-primary-foreground/75 data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow"
             >
-              Chat
-            </TabsTrigger>
+              {t("workspaceDialog.tabs.chat")}            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="ficha" className="flex-1 min-h-0 overflow-y-auto mt-3 data-[state=inactive]:hidden">

@@ -3,11 +3,12 @@ import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { Plus, Trash2, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { cn } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
 const COLUMNS = [
-  { id: "todo", label: "Pendientes", dot: "bg-amber-500" },
-  { id: "doing", label: "En marcha", dot: "bg-blue-500" },
-  { id: "done", label: "Hechas", dot: "bg-emerald-500" },
+  { id: "todo", labelKey: "tasks.columns.todo", dot: "bg-amber-500" },
+  { id: "doing", labelKey: "tasks.columns.doing", dot: "bg-blue-500" },
+  { id: "done", labelKey: "tasks.columns.done", dot: "bg-emerald-500" },
 ];
 
 export default function TaskBoard({ projectId }) {
@@ -30,12 +31,12 @@ export default function TaskBoard({ projectId }) {
     if (!newTitle.trim()) return;
     setCreating(true);
     try {
-      const t = await base44.entities.Task.create({
+      const created = await base44.entities.Task.create({
         project_id: projectId,
         title: newTitle.trim(),
         status: "todo",
       });
-      setTasks((prev) => [...prev, t]);
+      setTasks((prev) => [...prev, created]);
       setNewTitle("");
     } finally {
       setCreating(false);
@@ -43,7 +44,7 @@ export default function TaskBoard({ projectId }) {
   }
 
   async function handleDelete(id) {
-    setTasks((prev) => prev.filter((t) => t.id !== id));
+    setTasks((prev) => prev.filter((task) => task.id !== id));
     try {
       await base44.entities.Task.delete(id);
     } catch {
@@ -54,10 +55,10 @@ export default function TaskBoard({ projectId }) {
   async function onDragEnd(res) {
     if (!res.destination) return;
     const destStatus = res.destination.droppableId;
-    const task = tasks.find((t) => t.id === res.draggableId);
+    const task = tasks.find((x) => x.id === res.draggableId);
     if (!task || task.status === destStatus) return;
     setTasks((prev) =>
-      prev.map((t) => (t.id === task.id ? { ...t, status: destStatus } : t))
+      prev.map((x) => (x.id === task.id ? { ...x, status: destStatus } : x))
     );
     try {
       await base44.entities.Task.update(task.id, { status: destStatus });
@@ -80,7 +81,7 @@ export default function TaskBoard({ projectId }) {
         <input
           value={newTitle}
           onChange={(e) => setNewTitle(e.target.value)}
-          placeholder="Añadir una tarea…"
+          placeholder={t("tasks.placeholder")}
           className="flex-1 px-3 py-2 rounded-md border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-accent/30"
         />
         <button
@@ -89,14 +90,13 @@ export default function TaskBoard({ projectId }) {
           className="ui-cta inline-flex items-center gap-1.5 bg-primary text-primary-foreground px-3 py-2 rounded-md text-sm font-medium disabled:opacity-40"
         >
           {creating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
-          Añadir
-        </button>
+          {t("tasks.add")}        </button>
       </form>
 
       <DragDropContext onDragEnd={onDragEnd}>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {COLUMNS.map((col) => {
-            const colTasks = tasks.filter((t) => t.status === col.id);
+            const colTasks = tasks.filter((task) => task.status === col.id);
             return (
               <Droppable droppableId={col.id} key={col.id}>
                 {(provided, snapshot) => (
@@ -110,12 +110,12 @@ export default function TaskBoard({ projectId }) {
                   >
                     <div className="flex items-center gap-1.5 mb-2 px-1">
                       <span className={cn("w-2 h-2 rounded-full", col.dot)} />
-                      <h4 className="text-sm font-medium">{col.label}</h4>
+                      <h4 className="text-sm font-medium">{t(col.labelKey)}</h4>
                       <span className="text-xs text-muted-foreground ml-auto">{colTasks.length}</span>
                     </div>
                     <div className="space-y-2">
-                      {colTasks.map((t, i) => (
-                        <Draggable draggableId={t.id} index={i} key={t.id}>
+                      {colTasks.map((task, i) => (
+                        <Draggable draggableId={task.id} index={i} key={task.id}>
                           {(prov, snap) => (
                             <div
                               ref={prov.innerRef}
@@ -127,11 +127,11 @@ export default function TaskBoard({ projectId }) {
                               )}
                             >
                               <div className="flex items-start justify-between gap-2">
-                                <span className="leading-snug">{t.title}</span>
+                                <span className="leading-snug">{task.title}</span>
                                 <button
-                                  onClick={() => handleDelete(t.id)}
+                                  onClick={() => handleDelete(task.id)}
                                   className="text-muted-foreground/50 hover:text-destructive shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
-                                  aria-label="Borrar tarea"
+                                  aria-label={t("tasks.delete")}
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
                                 </button>
@@ -142,7 +142,7 @@ export default function TaskBoard({ projectId }) {
                       ))}
                       {provided.placeholder}
                       {colTasks.length === 0 && !snapshot.isDraggingOver && (
-                        <p className="text-xs text-muted-foreground/60 text-center py-4">Arrastra aquí</p>
+                        <p className="text-xs text-muted-foreground/60 text-center py-4">{t("tasks.dropHere")}</p>
                       )}
                     </div>
                   </div>
@@ -152,7 +152,7 @@ export default function TaskBoard({ projectId }) {
           })}
         </div>
       </DragDropContext>
-      <p className="text-xs text-muted-foreground text-center">Arrastra las tareas entre columnas para cambiar su estado.</p>
+      <p className="text-xs text-muted-foreground text-center">{t("tasks.hint")}</p>
     </div>
   );
 }

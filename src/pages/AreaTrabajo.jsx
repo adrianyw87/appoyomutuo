@@ -9,6 +9,7 @@ import WorkspaceProjectCard from "@/components/WorkspaceProjectCard";
 import ProjectWorkspaceDialog from "@/components/ProjectWorkspaceDialog";
 import ProjectEditDialog from "@/components/ProjectEditDialog";
 import { cn } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
 export default function AreaTrabajo() {
   const { user } = useAuth();
@@ -72,13 +73,13 @@ export default function AreaTrabajo() {
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <div className="flex items-center gap-2 mb-1.5 text-accent">
             <Briefcase className="w-5 h-5" />
-            <span className="text-sm font-medium">Mi Espacio</span>
+            <span className="text-sm font-medium">{t("workspace.badge")}</span>
           </div>
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
             <div>
-              <h1 className="font-heading text-3xl sm:text-4xl font-bold mb-2">Tu espacio de organización</h1>
+              <h1 className="font-heading text-3xl sm:text-4xl font-bold mb-2">{t("workspace.title")}</h1>
               <p className="text-muted-foreground">
-                Coordina los proyectos que creas o en los que participas: tareas, anuncios y chat del grupo.
+                {t("workspace.description")}
               </p>
             </div>
             <Link
@@ -86,22 +87,22 @@ export default function AreaTrabajo() {
               className="ui-cta group inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-md font-medium piece-cut shrink-0"
             >
               <Plus className="w-4 h-4 transition-transform group-hover:rotate-90" />
-              Lanzar una idea
+              {t("workspace.create")}
             </Link>
           </div>
         </motion.div>
 
         {/* Conmutador de listas */}
         <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-muted mb-6">
-          <SegBtn active={view === "creados"} onClick={() => setView("creados")} icon={FolderOpen} label="Creados por mí" count={created.length} />
-          <SegBtn active={view === "participo"} onClick={() => setView("participo")} icon={Users} label="Participo en" count={participating.length} />
+          <SegBtn active={view === "creados"} onClick={() => setView("creados")} icon={FolderOpen} label={t("workspace.tabs.created")} count={created.length} />
+          <SegBtn active={view === "participo"} onClick={() => setView("participo")} icon={Users} label={t("workspace.tabs.participating")} count={participating.length} />
         </div>
 
         {loading ? (
           <LoadingState />
         ) : list.length === 0 ? (
           <EmptyState
-            text={view === "creados" ? "Aún no has lanzado ningún proyecto." : "Aún no te has sumado a ningún proyecto."}
+            text={view === "creados" ? t("workspace.empty.created") : t("workspace.empty.participating")}
           />
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

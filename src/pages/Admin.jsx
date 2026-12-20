@@ -23,6 +23,7 @@ import {
   MODERATION,
 } from "@/lib/moderation";
 import { cn } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 import {
   Dialog,
   DialogContent,
@@ -33,9 +34,9 @@ import {
 } from "@/components/ui/dialog";
 
 const TABS = [
-  { id: "pending", label: "Por revisar", icon: Clock },
-  { id: "projects", label: "Proyectos", icon: FolderKanban },
-  { id: "users", label: "Personas", icon: Users },
+  { id: "pending", labelKey: "admin.tabs.pending", icon: Clock },
+  { id: "projects", labelKey: "admin.tabs.projects", icon: FolderKanban },
+  { id: "users", labelKey: "admin.tabs.users", icon: Users },
 ];
 
 export default function Admin() {
@@ -65,7 +66,7 @@ export default function Admin() {
       const ps = await base44.entities.Project.list("-created_date", 500);
       setProjects(ps);
     } catch (err) {
-      setError(err?.message || "No se pudieron cargar los proyectos.");
+      setError(err?.message || t("admin.errors.loadProjects"));
     }
     try {
       const us = await base44.admin.listUsers();
@@ -75,7 +76,7 @@ export default function Admin() {
         (prev) =>
           prev ||
           err?.message ||
-          "No se pudo cargar el listado de personas. ¿Has ejecutado el SQL de moderación en Supabase?"
+          t("admin.errors.loadUsers")
       );
     } finally {
       setLoading(false);
@@ -131,7 +132,7 @@ export default function Admin() {
       });
       setProjects((prev) => prev.map((p) => (p.id === project.id ? { ...p, ...updated } : p)));
     } catch (err) {
-      setError(err?.message || "No se pudo actualizar el proyecto.");
+      setError(err?.message || t("admin.errors.updateProject"));
     } finally {
       setBusyId(null);
     }
@@ -164,37 +165,35 @@ export default function Admin() {
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <div className="flex items-center gap-2 mb-1.5 text-accent">
             <Shield className="w-5 h-5" />
-            <span className="text-sm font-medium">Administración</span>
+            <span className="text-sm font-medium">{t("admin.badge")}</span>
           </div>
-          <h1 className="font-heading text-3xl sm:text-4xl font-bold mb-2">Cuidar la plataforma</h1>
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold mb-2">{t("admin.title")}</h1>
           <p className="text-muted-foreground max-w-2xl mb-8">
-            Revisa las ideas antes de que salgan al radar, y consulta quién forma parte
-            de Appoyo Mutuo.
-          </p>
+            {t("admin.description")}          </p>
         </motion.div>
 
         <div className="grid sm:grid-cols-3 gap-3 mb-8">
-          <StatCard label="Por revisar" value={pending.length} />
-          <StatCard label="Publicados" value={projects.filter(isPublicProject).length} />
-          <StatCard label="Personas" value={users.length} />
+          <StatCard label={t("admin.stats.pending")} value={pending.length} />
+          <StatCard label={t("admin.stats.published")} value={projects.filter(isPublicProject).length} />
+          <StatCard label={t("admin.stats.people")} value={users.length} />
         </div>
 
         <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-muted mb-6">
-          {TABS.map((t) => {
-            const Icon = t.icon;
-            const count = t.id === "pending" ? pending.length : t.id === "users" ? users.length : projects.length;
+          {TABS.map((tabItem) => {
+            const Icon = tabItem.icon;
+            const count = tabItem.id === "pending" ? pending.length : tabItem.id === "users" ? users.length : projects.length;
             return (
               <button
-                key={t.id}
-                onClick={() => setTab(t.id)}
+                key={tabItem.id}
+                onClick={() => setTab(tabItem.id)}
                 className={cn(
                   "inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md text-sm font-medium transition-all",
-                  tab === t.id ? "bg-background text-foreground shadow" : "text-muted-foreground hover:text-foreground"
+                  tab === tabItem.id ? "bg-background text-foreground shadow" : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 <Icon className="w-4 h-4" />
-                {t.label}
-                <span className={cn("text-xs", tab === t.id ? "text-accent" : "text-muted-foreground/70")}>{count}</span>
+                {t(tabItem.labelKey)}
+                <span className={cn("text-xs", tab === tabItem.id ? "text-accent" : "text-muted-foreground/70")}>{count}</span>
               </button>
             );
           })}
@@ -212,7 +211,7 @@ export default function Admin() {
           </div>
         ) : tab === "pending" ? (
           pending.length === 0 ? (
-            <Empty text="No hay ideas esperando revisión." />
+            <Empty text={t("admin.empty.pending")} />
           ) : (
             <ProjectTable
               projects={pending}
@@ -231,17 +230,17 @@ export default function Admin() {
               <SearchRow
                 value={projectQuery}
                 onChange={setProjectQuery}
-                placeholder="Buscar por título o barrio…"
+                placeholder={t("admin.filters.searchProjects")}
               />
               <div className="flex flex-wrap gap-2">
-                <DateInput label="Desde" value={projectFrom} onChange={setProjectFrom} />
-                <DateInput label="Hasta" value={projectTo} onChange={setProjectTo} />
+                <DateInput label={t("admin.filters.from")} value={projectFrom} onChange={setProjectFrom} />
+                <DateInput label={t("admin.filters.to")} value={projectTo} onChange={setProjectTo} />
                 <select
                   value={projectArea}
                   onChange={(e) => setProjectArea(e.target.value)}
                   className="px-3 py-2 rounded-md border border-border bg-background text-sm"
                 >
-                  <option value="todas">Todas las áreas</option>
+                  <option value="todas">{t("admin.filters.allAreas")}</option>
                   {Object.entries(AREAS).map(([k, v]) => (
                     <option key={k} value={k}>
                       {v.label}
@@ -253,15 +252,15 @@ export default function Admin() {
                   onChange={(e) => setProjectMod(e.target.value)}
                   className="px-3 py-2 rounded-md border border-border bg-background text-sm"
                 >
-                  <option value="todas">Cualquier estado</option>
-                  <option value="pending">Pendiente</option>
-                  <option value="approved">Publicado</option>
-                  <option value="rejected">Rechazado</option>
+                  <option value="todas">{t("admin.filters.anyStatus")}</option>
+                  <option value="pending">{t("admin.moderation.pending")}</option>
+                  <option value="approved">{t("admin.moderation.approved")}</option>
+                  <option value="rejected">{t("admin.moderation.rejected")}</option>
                 </select>
               </div>
             </div>
             {filteredProjects.length === 0 ? (
-              <Empty text="Ningún proyecto coincide con los filtros." />
+              <Empty text={t("admin.empty.projects")} />
             ) : (
               <ProjectTable
                 projects={filteredProjects}
@@ -281,25 +280,25 @@ export default function Admin() {
               <SearchRow
                 value={userQuery}
                 onChange={setUserQuery}
-                placeholder="Buscar por nombre o email…"
+                placeholder={t("admin.filters.searchUsers")}
               />
               <div className="flex flex-wrap gap-2">
-                <DateInput label="Inscrito desde" value={userFrom} onChange={setUserFrom} />
-                <DateInput label="Hasta" value={userTo} onChange={setUserTo} />
+                <DateInput label={t("admin.filters.signedUpFrom")} value={userFrom} onChange={setUserFrom} />
+                <DateInput label={t("admin.filters.to")} value={userTo} onChange={setUserTo} />
               </div>
             </div>
             {filteredUsers.length === 0 ? (
-              <Empty text="Ninguna persona coincide con los filtros." />
+              <Empty text={t("admin.empty.users")} />
             ) : (
               <div className="overflow-x-auto rounded-md border border-border bg-card">
                 <table className="w-full text-sm">
                   <thead className="text-left text-xs text-muted-foreground border-b border-border">
                     <tr>
-                      <th className="px-4 py-3 font-medium">Nombre</th>
-                      <th className="px-4 py-3 font-medium">Email</th>
-                      <th className="px-4 py-3 font-medium">Barrio</th>
-                      <th className="px-4 py-3 font-medium">Alta</th>
-                      <th className="px-4 py-3 font-medium">Último acceso</th>
+                      <th className="px-4 py-3 font-medium">{t("admin.usersTable.name")}</th>
+                      <th className="px-4 py-3 font-medium">{t("admin.usersTable.email")}</th>
+                      <th className="px-4 py-3 font-medium">{t("admin.usersTable.neighborhood")}</th>
+                      <th className="px-4 py-3 font-medium">{t("admin.usersTable.signedUp")}</th>
+                      <th className="px-4 py-3 font-medium">{t("admin.usersTable.lastAccess")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -307,14 +306,14 @@ export default function Admin() {
                       <tr key={u.id} className="border-b border-border/70 last:border-0">
                         <td className="px-4 py-3">
                           <Link to={`/usuarios/${u.id}`} className="font-medium hover:text-accent">
-                            {u.full_name || "Sin nombre"}
+                            {u.full_name || t("admin.usersTable.noName")}
                           </Link>
                           {u.is_admin && (
-                            <span className="ml-2 text-[0.65rem] uppercase tracking-wide text-accent">admin</span>
+                            <span className="ml-2 text-[0.65rem] uppercase tracking-wide text-accent">{t("admin.usersTable.adminBadge")}</span>
                           )}
                         </td>
-                        <td className="px-4 py-3 text-muted-foreground">{u.email || "—"}</td>
-                        <td className="px-4 py-3 text-muted-foreground">{u.neighborhood || "—"}</td>
+                        <td className="px-4 py-3 text-muted-foreground">{u.email || t("common.emptyValue")}</td>
+                        <td className="px-4 py-3 text-muted-foreground">{u.neighborhood || t("common.emptyValue")}</td>
                         <td className="px-4 py-3 whitespace-nowrap">{formatEsDate(u.created_at)}</td>
                         <td className="px-4 py-3 whitespace-nowrap">{formatEsDate(u.last_sign_in_at)}</td>
                       </tr>
@@ -330,16 +329,15 @@ export default function Admin() {
       <Dialog open={!!rejecting} onOpenChange={(open) => !open && setRejecting(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>No publicar esta idea</DialogTitle>
+            <DialogTitle>{t("admin.rejectDialog.title")}</DialogTitle>
             <DialogDescription>
-              {rejecting?.title} no saldrá en el radar. Quien la lanzó podrá verla en su espacio.
-            </DialogDescription>
+              {t("admin.rejectDialog.description", { title: rejecting?.title })}            </DialogDescription>
           </DialogHeader>
           <textarea
             value={rejectNote}
             onChange={(e) => setRejectNote(e.target.value)}
             rows={3}
-            placeholder="Motivo (opcional, solo lo veis vosotras de momento)"
+            placeholder={t("admin.rejectDialog.notePlaceholder")}
             className="w-full px-3 py-2 rounded-md border border-border bg-background text-sm"
           />
           <DialogFooter>
@@ -348,15 +346,13 @@ export default function Admin() {
               onClick={() => setRejecting(null)}
               className="px-4 py-2 rounded-md text-sm border border-border"
             >
-              Cancelar
-            </button>
+              {t("admin.rejectDialog.cancel")}            </button>
             <button
               type="button"
               onClick={confirmReject}
               className="px-4 py-2 rounded-md text-sm bg-destructive text-destructive-foreground"
             >
-              Rechazar
-            </button>
+              {t("admin.rejectDialog.confirm")}            </button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -408,9 +404,9 @@ function Empty({ text }) {
 function ModBadge({ project }) {
   const status = moderationStatus(project);
   const map = {
-    pending: "Pendiente",
-    approved: "Publicado",
-    rejected: "Rechazado",
+    pending: t("admin.moderation.pending"),
+    approved: t("admin.moderation.approved"),
+    rejected: t("admin.moderation.rejected"),
   };
   return (
     <span
@@ -434,12 +430,12 @@ function ProjectTable({ projects, users, busyId, onApprove, onReject }) {
       <table className="w-full text-sm">
         <thead className="text-left text-xs text-muted-foreground border-b border-border">
           <tr>
-            <th className="px-4 py-3 font-medium">Proyecto</th>
-            <th className="px-4 py-3 font-medium">Área</th>
-            <th className="px-4 py-3 font-medium">Quién</th>
-            <th className="px-4 py-3 font-medium">Fecha</th>
-            <th className="px-4 py-3 font-medium">Estado</th>
-            <th className="px-4 py-3 font-medium">Acciones</th>
+            <th className="px-4 py-3 font-medium">{t("admin.projectsTable.project")}</th>
+            <th className="px-4 py-3 font-medium">{t("admin.projectsTable.area")}</th>
+            <th className="px-4 py-3 font-medium">{t("admin.projectsTable.author")}</th>
+            <th className="px-4 py-3 font-medium">{t("admin.projectsTable.date")}</th>
+            <th className="px-4 py-3 font-medium">{t("admin.projectsTable.status")}</th>
+            <th className="px-4 py-3 font-medium">{t("admin.projectsTable.actions")}</th>
           </tr>
         </thead>
         <tbody>
@@ -454,7 +450,7 @@ function ProjectTable({ projects, users, busyId, onApprove, onReject }) {
                   <Link to={`/proyectos/${p.id}`} className="font-medium hover:text-accent line-clamp-2">
                     {p.title}
                   </Link>
-                  <p className="text-xs text-muted-foreground mt-0.5">{p.neighborhood || p.location || "—"}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{p.neighborhood || p.location || t("common.emptyValue")}</p>
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap">{area.label}</td>
                 <td className="px-4 py-3">
@@ -463,7 +459,7 @@ function ProjectTable({ projects, users, busyId, onApprove, onReject }) {
                       {author.full_name || author.email}
                     </Link>
                   ) : (
-                    <span className="text-muted-foreground">—</span>
+                    <span className="text-muted-foreground">{t("common.emptyValue")}</span>
                   )}
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap">{formatEsDate(p.created_date || p.created_at)}</td>
@@ -480,8 +476,7 @@ function ProjectTable({ projects, users, busyId, onApprove, onReject }) {
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-primary text-primary-foreground disabled:opacity-50"
                       >
                         {busy ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />}
-                        Aprobar
-                      </button>
+                        {t("admin.projectsTable.approve")}                      </button>
                     )}
                     {status !== MODERATION.REJECTED && (
                       <button
@@ -490,7 +485,7 @@ function ProjectTable({ projects, users, busyId, onApprove, onReject }) {
                         onClick={() => onReject(p)}
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium border border-border hover:border-destructive/40 disabled:opacity-50"
                       >
-                        <X className="w-3 h-3" /> Rechazar
+                        <X className="w-3 h-3" /> {t("admin.projectsTable.reject")}
                       </button>
                     )}
                   </div>

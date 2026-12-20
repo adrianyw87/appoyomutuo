@@ -5,14 +5,15 @@ import { Puzzle, Radar, Lightbulb, Plus, Home as HomeIcon, Sparkles, Briefcase }
 import { cn } from "@/lib/utils";
 import ConstellationBg from "@/components/ConstellationBg";
 import UserMenu from "@/components/UserMenu";
+import { t } from "@/lib/i18n";
 
 const NAV = [
-  { to: "/", label: "Inicio", icon: HomeIcon },
-  { to: "/radar", label: "Radar", icon: Radar },
-  { to: "/ideas", label: "Ideas", icon: Lightbulb },
-  { to: "/principios", label: "Principios", icon: Sparkles },
-  { to: "/area", label: "Mi Espacio", icon: Briefcase },
-  { to: "/crear", label: "Lanzar idea", icon: Plus, accent: true },
+  { to: "/", labelKey: "layout.nav.home", icon: HomeIcon },
+  { to: "/radar", labelKey: "layout.nav.radar", icon: Radar },
+  { to: "/ideas", labelKey: "layout.nav.ideas", icon: Lightbulb },
+  { to: "/principios", labelKey: "layout.nav.principios", icon: Sparkles },
+  { to: "/area", labelKey: "layout.nav.area", icon: Briefcase },
+  { to: "/crear", labelKey: "layout.nav.crear", icon: Plus, accent: true },
 ];
 
 export default function Layout({ children }) {
@@ -31,7 +32,7 @@ export default function Layout({ children }) {
               <Puzzle className="w-4 h-4" />
             </motion.div>
             <span className="font-heading font-semibold text-lg tracking-tight">
-              Appoyo<span className="text-accent">Mutuo</span>
+              {t("layout.brand.first")}<span className="text-accent">{t("layout.brand.second")}</span>
             </span>
           </Link>
         </div>
@@ -52,7 +53,7 @@ export default function Layout({ children }) {
                     )}
                   >
                     <Icon className={cn("w-4 h-4 transition-transform", active ? "scale-110" : "group-hover:scale-110")} />
-                    {item.label}
+                    {t(item.labelKey)}
                     {active && (
                       <motion.span
                         layoutId="nav-underline"
@@ -89,7 +90,7 @@ export default function Layout({ children }) {
                 )}
               >
                 <Icon className="w-5 h-5" />
-                {item.label}
+                {t(item.labelKey)}
               </Link>
             );
           })}
@@ -105,27 +106,25 @@ export default function Layout({ children }) {
               <div className="w-6 h-6 grid place-items-center bg-accent text-accent-foreground piece-cut">
                 <Puzzle className="w-3 h-3" />
               </div>
-              <span className="font-heading font-semibold">Appoyo Mutuo</span>
+              <span className="font-heading font-semibold">{t("layout.brand.full")}</span>
             </div>
             <p className="text-sm text-muted-foreground max-w-xs">
-              Una plataforma para proyectos que fortalecen la autonomía colectiva,
-              el apoyo mutuo y la vida digna.
+              {t("layout.footer.tagline")}
             </p>
           </div>
           <div>
-            <p className="text-sm font-medium mb-2">Principios</p>
+            <p className="text-sm font-medium mb-2">{t("layout.footer.principlesTitle")}</p>
             <p className="text-sm text-muted-foreground">
-              No se permiten proyectos que promuevan violencia, discriminación o explotación.
-              Appoyo Mutuo no ofrece servicios: hace visibles posibilidades colectivas reales.
+              {t("layout.footer.principlesText")}
             </p>
           </div>
           <div>
-            <p className="text-sm font-medium mb-2">La plataforma no crea proyectos.</p>
+            <p className="text-sm font-medium mb-2">{t("layout.footer.claimTitle")}</p>
             <p className="text-sm text-muted-foreground italic mb-4">
-              Hace que la gente se atreva a crearlos.
+              {t("layout.footer.claimText")}
             </p>
             <Link to="/privacidad" className="text-sm text-primary hover:underline">
-              Privacidad
+              {t("layout.footer.privacy")}
             </Link>
           </div>
         </div>

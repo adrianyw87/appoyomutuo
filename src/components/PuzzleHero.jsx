@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AREAS } from "@/lib/appData";
 import { User } from "lucide-react";
+import { t } from "@/lib/i18n";
 
 // Genera el path de una pieza de puzle con pestañas (t=saliente) y muescas (n=hueco).
 // spec: 4 chars "top,right,bottom,left" → t / n / f (plano)
@@ -27,18 +28,6 @@ function piecePath(x, y, w, h, spec, r = 10, b = 13) {
 
 const ACCENT = "#6C9EFF";
 
-// Descripciones cortas de cada área de la vida
-const AREA_BLURB = {
-  subsistencia: "Comer bien, producir y compartir comida.",
-  vivienda: "Acceder a un hogar digno y asequible.",
-  trabajo: "Trabajo cooperativo y autogestionado.",
-  cuidados: "Redes de apoyo mutuo y cuidados.",
-  educacion: "Aprender y enseñar entre nosotras.",
-  salud: "Salud comunitaria y prevención.",
-  ocio: "Ocio compartido y cultura libre.",
-  comunidad: "Vínculo, barrio y tejido social.",
-};
-
 const AREA_KEYS = Object.keys(AREAS);
 
 const CELL = 90;
@@ -62,7 +51,7 @@ const PIECES = LAYOUT.map((cell, i) => {
   return { ...cell, key, color: AREAS[key].color };
 });
 
-const CENTER = { r: 1, c: 1, spec: "nttn", color: ACCENT, key: "tu", label: "Tú", blurb: "El punto de partida. Todo proyecto empieza contigo." };
+const CENTER = { r: 1, c: 1, spec: "nttn", color: ACCENT, key: "tu" };
 
 function Cell({ piece, isCenter = false, delay, floatDelay, onHover }) {
   const x = OX + piece.c * CELL;
@@ -111,8 +100,8 @@ export default function PuzzleHero() {
   const top = hovered ? (hovered.cy / 400) * 100 : 0;
   const placeBelow = hovered && hovered.r === 0;
   const Icon = hovered && !hovered.isCenter ? AREAS[hovered.key]?.Icon : User;
-  const label = hovered ? (hovered.isCenter ? CENTER.label : AREAS[hovered.key].label) : "";
-  const blurb = hovered ? (hovered.isCenter ? CENTER.blurb : AREA_BLURB[hovered.key]) : "";
+  const label = hovered ? (hovered.isCenter ? t("puzzleHero.center.label") : AREAS[hovered.key].label) : "";
+  const blurb = hovered ? (hovered.isCenter ? t("puzzleHero.center.blurb") : t(`puzzleHero.areaBlurbs.${hovered.key}`)) : "";
   const color = hovered ? hovered.color : ACCENT;
 
   return (
@@ -178,7 +167,7 @@ export default function PuzzleHero() {
                 {label}
               </span>
               {hovered.isCenter && (
-                <span className="ml-auto text-[0.6rem] uppercase tracking-wide text-muted-foreground">usuario</span>
+                <span className="ml-auto text-[0.6rem] uppercase tracking-wide text-muted-foreground">{t("puzzleHero.center.badge")}</span>
               )}
             </div>
             <p className="text-xs text-muted-foreground leading-snug">{blurb}</p>

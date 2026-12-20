@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Loader2, Save, Camera, LogIn } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
 const EMPTY = {
   full_name: "",
@@ -115,9 +116,9 @@ export default function Profile() {
     return (
       <Layout>
         <div className="max-w-md mx-auto px-4 sm:px-6 pt-20 text-center">
-          <p className="text-muted-foreground mb-4">Necesitas entrar para ver tu perfil.</p>
+          <p className="text-muted-foreground mb-4">{t("profile.loginRequired")}</p>
           <Button onClick={() => base44.auth.loginWithProvider("google", window.location.href)}>
-            <LogIn className="w-4 h-4 mr-2" /> Entrar con Google
+            <LogIn className="w-4 h-4 mr-2" /> {t("profile.loginGoogle")}
           </Button>
         </div>
       </Layout>
@@ -128,10 +129,9 @@ export default function Profile() {
     <Layout>
       <section className="max-w-2xl mx-auto px-4 sm:px-6 pt-12 pb-20">
         <Reveal>
-          <h1 className="font-heading text-3xl font-bold mb-2">Mi perfil</h1>
+          <h1 className="font-heading text-3xl font-bold mb-2">{t("profile.title")}</h1>
           <p className="text-muted-foreground mb-8">
-            Así te verá quien quiera saber más sobre ti antes de unirse a una iniciativa contigo.
-          </p>
+            {t("profile.description")}          </p>
         </Reveal>
 
         <PuzzleCard status="idea" hover={false}>
@@ -146,12 +146,12 @@ export default function Profile() {
               </label>
             </div>
             <div className="flex-1">
-              <Label htmlFor="full_name">Nombre visible</Label>
+              <Label htmlFor="full_name">{t("profile.fullName.label")}</Label>
               <Input
                 id="full_name"
                 value={form.full_name}
                 onChange={(e) => setForm((f) => ({ ...f, full_name: e.target.value }))}
-                placeholder="Tu nombre"
+                placeholder={t("profile.fullName.placeholder")}
                 className="mt-1"
                 required
               />
@@ -159,28 +159,28 @@ export default function Profile() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="bio">Biografía</Label>
+            <Label htmlFor="bio">{t("profile.bio.label")}</Label>
             <Textarea
               id="bio"
               value={form.bio}
               onChange={(e) => setForm((f) => ({ ...f, bio: e.target.value }))}
-              placeholder="Cuénta quién eres, qué te mueve, en qué crees..."
+              placeholder={t("profile.bio.placeholder")}
               rows={4}
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="neighborhood">Barrio / Zona</Label>
+            <Label htmlFor="neighborhood">{t("profile.neighborhood.label")}</Label>
             <Input
               id="neighborhood"
               value={form.neighborhood}
               onChange={(e) => setForm((f) => ({ ...f, neighborhood: e.target.value }))}
-              placeholder="¿Dónde sueles moverte?"
+              placeholder={t("profile.neighborhood.placeholder")}
             />
           </div>
 
           <div className="space-y-3">
-            <Label>Áreas que te interesan</Label>
+            <Label>{t("profile.areas.label")}</Label>
             <div className="flex flex-wrap gap-2">
               {Object.entries(AREAS).map(([key, val]) => {
                 const Icon = val.Icon;
@@ -206,34 +206,34 @@ export default function Profile() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="skills">Qué sabes hacer</Label>
+            <Label htmlFor="skills">{t("profile.skills.label")}</Label>
             <Textarea
               id="skills"
               value={form.skills}
               onChange={(e) => setForm((f) => ({ ...f, skills: e.target.value }))}
-              placeholder="Oficios, conocimientos, herramientas que dominas..."
+              placeholder={t("profile.skills.placeholder")}
               rows={3}
             />
           </div>
 
           <div className="grid sm:grid-cols-2 gap-5">
             <div className="space-y-2">
-              <Label htmlFor="what_i_offer">Qué puedo aportar</Label>
+              <Label htmlFor="what_i_offer">{t("profile.offer.label")}</Label>
               <Textarea
                 id="what_i_offer"
                 value={form.what_i_offer}
                 onChange={(e) => setForm((f) => ({ ...f, what_i_offer: e.target.value }))}
-                placeholder="Tiempo, espacio, dinero, conocimiento..."
+                placeholder={t("profile.offer.placeholder")}
                 rows={3}
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="what_i_seek">Qué busco</Label>
+              <Label htmlFor="what_i_seek">{t("profile.seek.label")}</Label>
               <Textarea
                 id="what_i_seek"
                 value={form.what_i_seek}
                 onChange={(e) => setForm((f) => ({ ...f, what_i_seek: e.target.value }))}
-                placeholder="Qué tipo de proyectos te interesan..."
+                placeholder={t("profile.seek.placeholder")}
                 rows={3}
               />
             </div>
@@ -242,8 +242,7 @@ export default function Profile() {
           <div className="flex justify-end pt-2">
             <Button type="submit" disabled={saving} className="ui-cta piece-cut">
               {saving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
-              Guardar perfil
-            </Button>
+              {t("profile.save")}            </Button>
           </div>
           </form>
         </PuzzleCard>

@@ -8,6 +8,7 @@ import UserAvatar from "@/components/UserAvatar";
 import ProjectCard from "@/components/ProjectCard";
 import { areaMeta } from "@/lib/appData";
 import { isPublicProject } from "@/lib/moderation";
+import { t } from "@/lib/i18n";
 
 export default function PublicProfile() {
   const { userId } = useParams();
@@ -61,13 +62,12 @@ export default function PublicProfile() {
     <Layout>
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-20">
         <Link to="/radar" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-6">
-          <ArrowLeft className="w-4 h-4" /> Volver
+          <ArrowLeft className="w-4 h-4" /> {t("publicProfile.back")}
         </Link>
 
         {notFound || !profile ? (
           <div className="bg-secondary/40 border border-dashed border-border piece-cut p-10 text-center text-muted-foreground">
-            Esta persona aún no ha completado su perfil.
-          </div>
+            {t("publicProfile.notCompleted")}          </div>
         ) : (
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
             {/* Cabecera */}
@@ -89,7 +89,7 @@ export default function PublicProfile() {
 
             {profile.areas_interest?.length > 0 && (
               <div className="mb-6">
-                <p className="text-sm font-medium mb-2">Le interesa</p>
+                <p className="text-sm font-medium mb-2">{t("publicProfile.interests")}</p>
                 <div className="flex flex-wrap gap-2">
                   {profile.areas_interest.map((k) => {
                     const a = areaMeta(k);
@@ -105,16 +105,16 @@ export default function PublicProfile() {
             )}
 
             <div className="grid sm:grid-cols-2 gap-4 mb-8">
-              {profile.skills && <InfoBlock title="Qué sabe hacer" value={profile.skills} />}
-              {profile.what_i_offer && <InfoBlock title="Qué puede aportar" value={profile.what_i_offer} />}
-              {profile.what_i_seek && <InfoBlock title="Qué busca" value={profile.what_i_seek} />}
+              {profile.skills && <InfoBlock title={t("publicProfile.skills")} value={profile.skills} />}
+              {profile.what_i_offer && <InfoBlock title={t("publicProfile.offer")} value={profile.what_i_offer} />}
+              {profile.what_i_seek && <InfoBlock title={t("publicProfile.seek")} value={profile.what_i_seek} />}
             </div>
 
             {/* Proyectos creados */}
             {created.length > 0 && (
               <section className="mb-10">
                 <h2 className="font-heading text-xl font-semibold mb-4 flex items-center gap-2">
-                  <Puzzle className="w-5 h-5 text-accent" /> Piezas que ha lanzado
+                  <Puzzle className="w-5 h-5 text-accent" /> {t("publicProfile.created")}
                 </h2>
                 <div className="grid sm:grid-cols-2 gap-5">
                   {created.map((p, i) => (
@@ -127,7 +127,7 @@ export default function PublicProfile() {
             {/* Proyectos a los que se ha sumado */}
             {joined.length > 0 && (
               <section>
-                <h2 className="font-heading text-xl font-semibold mb-4">Se ha sumado a</h2>
+                <h2 className="font-heading text-xl font-semibold mb-4">{t("publicProfile.joined")}</h2>
                 <div className="grid sm:grid-cols-2 gap-5">
                   {joined.map((p, i) => (
                     <ProjectCard key={p.id} project={p} index={i} />

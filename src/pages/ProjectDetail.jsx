@@ -12,6 +12,7 @@ import UserAvatar from "@/components/UserAvatar";
 import ProjectEditDialog from "@/components/ProjectEditDialog";
 import { areaMeta, contributionMeta } from "@/lib/appData";
 import { isAdminUser, isPublicProject, moderationStatus, MODERATION } from "@/lib/moderation";
+import { t } from "@/lib/i18n";
 
 export default function ProjectDetail() {
   const { id } = useParams();
@@ -95,8 +96,8 @@ export default function ProjectDetail() {
     return (
       <Layout>
         <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-20 text-center">
-          <p className="text-muted-foreground mb-4">Esta pieza ya no está.</p>
-          <Link to="/radar" className="text-accent font-medium hover:underline">Volver al radar</Link>
+          <p className="text-muted-foreground mb-4">{t("project.notFound")}</p>
+          <Link to="/radar" className="text-accent font-medium hover:underline">{t("project.backToRadar")}</Link>
         </div>
       </Layout>
     );
@@ -121,7 +122,7 @@ export default function ProjectDetail() {
     <Layout>
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-20">
         <Link to="/radar" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-6">
-          <ArrowLeft className="w-4 h-4" /> Volver
+          <ArrowLeft className="w-4 h-4" /> {t("project.back")}
         </Link>
 
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
@@ -134,15 +135,15 @@ export default function ProjectDetail() {
               }`}
             >
               {rejected
-                ? "Esta idea no se ha publicado en la plataforma."
-                : "Esta idea está en revisión. Todavía no aparece en el radar."}
+                ? t("project.moderation.rejected")
+                : t("project.moderation.pending")}
               {rejected && project.moderation_note ? (
                 <p className="mt-1 text-xs opacity-80">{project.moderation_note}</p>
               ) : null}
               {admin && (
                 <p className="mt-2">
                   <Link to="/admin" className="font-medium underline">
-                    Ir a administración
+                    {t("project.moderation.goToAdmin")}
                   </Link>
                 </p>
               )}
@@ -155,7 +156,7 @@ export default function ProjectDetail() {
                 <div className="flex items-center gap-2">
                   {isOwner && (
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[0.7rem] font-medium bg-primary/10 text-primary border border-primary/20">
-                      <Crown className="w-3 h-3" /> Eres quien creó este proyecto
+                      <Crown className="w-3 h-3" /> {t("project.owner")}
                     </span>
                   )}
                   <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
@@ -171,7 +172,7 @@ export default function ProjectDetail() {
               {/* Creador */}
               {project.created_by_id && (
                 <div className="mb-6 p-3 rounded-md bg-secondary/40">
-                  <p className="text-xs text-muted-foreground mb-1.5">Lanzado por</p>
+                  <p className="text-xs text-muted-foreground mb-1.5">{t("project.launchedBy")}</p>
                   <PersonHover
                     userId={project.created_by_id}
                     profile={creator}
@@ -181,7 +182,7 @@ export default function ProjectDetail() {
                   >
                     <UserAvatar profile={creator} name={creator?.full_name} size="sm" />
                     <span className="text-sm font-medium group-hover:text-accent transition-colors truncate">
-                      {creator?.full_name || "Una persona del ecosistema"}
+                      {creator?.full_name || t("project.anonymousCreator")}
                     </span>
                   </PersonHover>
                 </div>
@@ -191,12 +192,12 @@ export default function ProjectDetail() {
               <div className="mb-6">
                 <div className="flex items-center justify-between text-sm mb-2">
                   <span className="flex items-center gap-1.5 font-medium">
-                    <Users className="w-4 h-4" /> {joined} de {needed} piezas
+                    <Users className="w-4 h-4" /> {t("project.progress.pieces", { joined, needed })}
                   </span>
                   {remaining > 0 ? (
-                    <span className="text-accent font-medium">faltan {remaining}</span>
+                    <span className="text-accent font-medium">{t("project.progress.remaining", { remaining })}</span>
                   ) : (
-                    <span className="text-emerald-600 font-medium">masa crítica alcanzada</span>
+                    <span className="text-emerald-600 font-medium">{t("project.progress.criticalMass")}</span>
                   )}
                 </div>
                 <div className="h-2 rounded-full bg-muted overflow-hidden">
@@ -214,7 +215,9 @@ export default function ProjectDetail() {
                 <div className="mb-6">
                   <p className="text-xs text-muted-foreground mb-2 flex items-center gap-1.5">
                     <Users className="w-3.5 h-3.5 text-accent" />
-                    {memberships.length} {memberships.length === 1 ? "persona se ha sumado" : "personas se han sumado"}
+                    {t(memberships.length === 1 ? "project.members.one" : "project.members.other", {
+                      count: memberships.length,
+                    })}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {memberships.map((m) => {
@@ -235,24 +238,24 @@ export default function ProjectDetail() {
               )}
 
               <div className="grid sm:grid-cols-2 gap-4 mb-6">
-                <InfoRow icon={<MapPin className="w-4 h-4" />} label="Ubicación" value={project.location || "Sin especificar"} />
-                <InfoRow icon={<ContribIcon className="w-4 h-4" />} label="Aporte" value={contrib.label} />
+                <InfoRow icon={<MapPin className="w-4 h-4" />} label={t("project.info.location")} value={project.location || t("project.info.locationEmpty")} />
+                <InfoRow icon={<ContribIcon className="w-4 h-4" />} label={t("project.info.contribution")} value={contrib.label} />
               </div>
 
               <div className="space-y-4 border-t border-dashed border-border pt-5">
-                <Field label="Qué hace falta para existir" value={project.what_needed} />
-                <Field label="Condiciones para activarse" value={project.conditions} />
-                <Field label="Qué pasará si se activa" value={project.what_happens} />
+                <Field label={t("project.fields.whatNeeded")} value={project.what_needed} />
+                <Field label={t("project.fields.conditions")} value={project.conditions} />
+                <Field label={t("project.fields.whatHappens")} value={project.what_happens} />
                 {project.info_pdf_url && (
                   <div>
-                    <p className="text-sm font-medium mb-1">Documento informativo</p>
+                    <p className="text-sm font-medium mb-1">{t("project.fields.pdfTitle")}</p>
                     <a
                       href={project.info_pdf_url}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
                     >
-                      Descargar PDF
+                      {t("project.fields.pdfDownload")}
                     </a>
                   </div>
                 )}
@@ -264,20 +267,20 @@ export default function ProjectDetail() {
                     onClick={() => setEditing(true)}
                     className="ui-cta group inline-flex items-center gap-1.5 border border-primary text-primary px-3.5 py-2 rounded-md text-sm font-medium hover:bg-primary hover:text-primary-foreground whitespace-nowrap shrink-0"
                   >
-                    <Pencil className="w-3.5 h-3.5 transition-transform group-hover:rotate-12" /> Editar
+                    <Pencil className="w-3.5 h-3.5 transition-transform group-hover:rotate-12" /> {t("project.actions.edit")}
                   </button>
                 )}
                 {hasJoined ? (
                   <span className="inline-flex items-center gap-1.5 bg-emerald-600 text-white px-3.5 py-2 rounded-md text-sm font-medium piece-cut whitespace-nowrap shrink-0">
-                    <Check className="w-3.5 h-3.5" /> Ya eres pieza
+                    <Check className="w-3.5 h-3.5" /> {t("project.actions.alreadyJoined")}
                   </span>
                 ) : !published ? (
                   <span className="inline-flex items-center gap-1.5 bg-muted text-muted-foreground px-3.5 py-2 rounded-md text-sm font-medium piece-cut whitespace-nowrap shrink-0">
-                    Aún no se puede sumar
+                    {t("project.actions.cannotJoinYet")}
                   </span>
                 ) : remaining === 0 ? (
                   <span className="inline-flex items-center gap-1.5 bg-muted text-muted-foreground px-3.5 py-2 rounded-md text-sm font-medium piece-cut whitespace-nowrap shrink-0">
-                    Proyecto completo
+                    {t("project.actions.complete")}
                   </span>
                 ) : (
                   <button
@@ -286,20 +289,20 @@ export default function ProjectDetail() {
                     className="ui-cta group inline-flex items-center gap-1.5 bg-primary text-primary-foreground px-3.5 py-2 rounded-md text-sm font-medium disabled:opacity-50 piece-cut whitespace-nowrap shrink-0"
                   >
                     {joining ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5 transition-transform group-hover:scale-110" />}
-                    {isAuthenticated ? "Sumarme" : "Entrar para sumarme"}
+                    {isAuthenticated ? t("project.actions.join") : t("project.actions.loginToJoin")}
                   </button>
                 )}
                 <Link
                   to={`/radar?area=${project.area}`}
                   className="ui-cta group inline-flex items-center gap-1.5 border border-primary text-primary px-3.5 py-2 rounded-md text-sm font-medium hover:bg-primary hover:text-primary-foreground whitespace-nowrap shrink-0"
                 >
-                  <Sparkles className="w-3.5 h-3.5 transition-transform group-hover:rotate-12" /> Ver Similares
+                  <Sparkles className="w-3.5 h-3.5 transition-transform group-hover:rotate-12" /> {t("project.actions.similar")}
                 </Link>
                 <Link
                   to="/crear"
                   className="ui-cta group inline-flex items-center gap-1.5 border border-primary text-primary px-3.5 py-2 rounded-md text-sm font-medium hover:bg-primary hover:text-primary-foreground whitespace-nowrap shrink-0"
                 >
-                  <Plus className="w-3.5 h-3.5" /> Lanzar algo parecido
+                  <Plus className="w-3.5 h-3.5" /> {t("project.actions.similarCreate")}
                 </Link>
               </div>
             </div>

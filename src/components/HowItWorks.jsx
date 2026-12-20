@@ -1,30 +1,12 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Lightbulb, Users, Rocket } from "lucide-react";
+import { tList } from "@/lib/i18n";
 
-const STEPS = [
-  {
-    n: "01",
-    icon: Lightbulb,
-    title: "Lanzas una idea",
-    desc: "Defines qué necesidad cotidiana cubre, qué hace falta para que exista y con qué se aporta (dinero, tiempo, espacio o conocimiento). Nada se promete todavía — solo se hace visible.",
-    chip: "Sin compromiso",
-  },
-  {
-    n: "02",
-    icon: Users,
-    title: "La gente se suma",
-    desc: "Cada persona es una pieza que encaja. Ves cuánta gente hace falta y cuánta ya se ha unido. Te sumas solo si las condiciones te cuadran.",
-    chip: "Masa crítica visible",
-  },
-  {
-    n: "03",
-    icon: Rocket,
-    title: "Se activa",
-    desc: "Cuando se alcanzan las condiciones acordadas, el proyecto cobra vida — ni antes ni a ciegas. Si no llega, no pasa nada: la idea queda abierta para más adelante.",
-    chip: "Solo si se da",
-    active: true,
-  },
+const STEP_META = [
+  { icon: Lightbulb },
+  { icon: Users },
+  { icon: Rocket, active: true },
 ];
 
 const spring = { type: "spring", stiffness: 220, damping: 18, mass: 0.8 };
@@ -32,6 +14,7 @@ const spring = { type: "spring", stiffness: 220, damping: 18, mass: 0.8 };
 export default function HowItWorks() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-90px" });
+  const STEPS = tList("howItWorks.steps").map((step, i) => ({ ...step, ...STEP_META[i] }));
 
   return (
     <div ref={ref} className="relative">
@@ -105,7 +88,7 @@ export default function HowItWorks() {
                 {step.title}
               </h3>
               <p className="text-sm leading-relaxed text-muted-foreground max-w-xs mb-4">
-                {step.desc}
+                {step.description}
               </p>
 
               <span

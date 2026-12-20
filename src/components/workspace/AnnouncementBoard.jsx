@@ -4,6 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import PersonHover from "@/components/PersonHover";
 import moment from "moment";
+import { t } from "@/lib/i18n";
 
 export default function AnnouncementBoard({ projectId }) {
   const { user } = useAuth();
@@ -58,7 +59,7 @@ export default function AnnouncementBoard({ projectId }) {
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Escribe un anuncio para el grupo…"
+          placeholder={t("announcements.placeholder")}
           className="flex-1 px-3 py-2 rounded-md border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-accent/30"
         />
         <button
@@ -67,14 +68,13 @@ export default function AnnouncementBoard({ projectId }) {
           className="ui-cta inline-flex items-center gap-1.5 bg-primary text-primary-foreground px-3 py-2 rounded-md text-sm font-medium disabled:opacity-40"
         >
           {posting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-          Publicar
-        </button>
+          {t("announcements.publish")}        </button>
       </form>
 
       {items.length === 0 ? (
         <div className="text-center py-10 text-muted-foreground">
           <Megaphone className="w-8 h-8 mx-auto mb-2 opacity-40" />
-          <p className="text-sm">Aún no hay anuncios. Publica el primero.</p>
+          <p className="text-sm">{t("announcements.empty")}</p>
         </div>
       ) : (
         <div className="space-y-3" ref={scrollRef}>
@@ -89,7 +89,7 @@ export default function AnnouncementBoard({ projectId }) {
                 <button
                   onClick={() => handleDelete(a.id)}
                   className="absolute top-3 right-3 text-muted-foreground/50 hover:text-destructive opacity-0 group-hover:opacity-100 transition-opacity"
-                  aria-label="Borrar anuncio"
+                  aria-label={t("announcements.delete")}
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>

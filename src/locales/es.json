@@ -1,0 +1,750 @@
+{
+  "meta": {
+    "documentTitle": "Appoyo Mutuo — Plataforma para la Autogestión",
+    "documentDescription": "Gente sin proyectos, proyectos sin gente. La primera plataforma para crear y fortalecer la autonomía colectiva"
+  },
+  "catalog": {
+    "areas": {
+      "subsistencia": "Alimentación",
+      "vivienda": "Vivienda",
+      "trabajo": "Trabajo",
+      "cuidados": "Cuidados",
+      "educacion": "Educación",
+      "salud": "Salud",
+      "ocio": "Ocio",
+      "comunidad": "Comunidad"
+    },
+    "statuses": {
+      "idea": "Idea lanzada",
+      "buscando": "Buscando gente",
+      "activandose": "A punto de activarse",
+      "funcionando": "Ya funcionando",
+      "necesita_piezas": "Necesita más piezas"
+    },
+    "contributions": {
+      "dinero": "Dinero",
+      "tiempo": "Tiempo",
+      "espacio": "Espacio",
+      "conocimiento": "Conocimiento"
+    },
+    "moderation": {
+      "pending": "Pendiente",
+      "approved": "Publicado",
+      "rejected": "Rechazado"
+    }
+  },
+  "layout": {
+    "brand": {
+      "first": "Appoyo",
+      "second": "Mutuo",
+      "full": "Appoyo Mutuo"
+    },
+    "nav": {
+      "home": "Inicio",
+      "radar": "Radar",
+      "ideas": "Ideas",
+      "principios": "Principios",
+      "area": "Mi Espacio",
+      "crear": "Lanzar idea"
+    },
+    "footer": {
+      "tagline": "Crea y únete a proyectos en cualquier parte del mundo, sé una pieza más del cambio que vamos a propiciar. ",
+      "principlesTitle": "Principios",
+      "principlesText": "No se permiten proyectos que promuevan violencia, discriminación o explotación. Hacemos visibles posibilidades colectivas reales y ayudamos a que la gente se atreva a crearlas.",
+      "claimTitle": "La plataforma no crea proyectos",
+      "claimText": "Hace que la gente se atreva a crearlos",
+      "privacy": "Privacidad"
+    }
+  },
+  "userMenu": {
+    "login": "Entrar",
+    "defaultName": "Usuario",
+    "profile": "Mi perfil",
+    "admin": "Administración",
+    "logout": "Cerrar sesión"
+  },
+  "home": {
+    "hero": {
+      "titleLine1": "Appoyo Mutuo",
+      "titleLine2": "La primera plataforma para crear y fortalecer la autonomía colectiva",
+      "titleLine3": "",
+      "description": "¿Si existieran alternativas reales, te unirías a ellas? Este es el pensamiento que mueve nuestra red. Nadie es conformista, simplemente no tienes opciones prácticas que apoyar.",
+      "ctaRadar": "Ver qué existe ya",
+      "ctaCreate": "Lanzar una idea"
+    },
+    "principle": {
+      "line1": "“Gente sin proyectos, proyectos sin gente.",
+      "line2": "Conectamos personas con iniciativas”"
+    },
+    "commitment": {
+      "title": "¿Cómo funciona?",
+      "description": "Hay muchos tipos de proyectos y muchas maneras de colaborar"
+    },
+    "sections": {
+      "near": {
+        "title": "A punto de activarse",
+        "subtitle": "Están a una pieza de cobrar vida. Tal vez la que falta seas tú.",
+        "link": "Ver en el radar"
+      },
+      "running": {
+        "title": "Ya funcionando",
+        "subtitle": "Proyectos que alcanzaron su masa crítica y hoy son reales.",
+        "link": "Ver en el radar"
+      },
+      "recent": {
+        "title": "Posibilidades en movimiento",
+        "subtitle": "Esto no está terminado. Está ocurriendo."
+      }
+    },
+    "cta": {
+      "title": "¿Qué necesita existir en tu barrio?",
+      "description": "Lanza la idea y deja que las piezas se conecten.",
+      "button": "Lanzar una idea"
+    }
+  },
+  "howItWorks": {
+    "steps": [
+      {
+        "n": "01",
+        "title": "Lanzas una idea",
+        "description": "Defines qué necesidad cotidiana cubre, qué hace falta para que exista y como se puede aportar (dinero, tiempo, espacio o conocimiento).",
+        "chip": "Imagina un proyecto"
+      },
+      {
+        "n": "02",
+        "title": "Otras personas se suman",
+        "description": "Cada persona es una pieza que aporta. Ves cuánta gente hace falta y cuánta ya se ha unido. Cuando se alcanzan las condiciones, el proyecto cobra vida.",
+        "chip": "Define las expectativas"
+      },
+      {
+        "n": "03",
+        "title": "Se activa",
+        "description": "Una vez puesto en marcha el proyecto, la plataforma sirve como herramienta para organizar, comunicar y servir de apoyo para el día a día.",
+        "chip": "Hazlo realidad"
+      }
+    ]
+  },
+  "puzzleHero": {
+    "areaBlurbs": {
+      "subsistencia": "Comer bien, producir y compartir comida.",
+      "vivienda": "Acceder a un hogar digno y asequible.",
+      "trabajo": "Trabajo cooperativo y autogestionado.",
+      "cuidados": "Redes de apoyo mutuo y cuidados.",
+      "educacion": "Aprender y enseñar entre nosotras.",
+      "salud": "Salud comunitaria y prevención.",
+      "ocio": "Ocio compartido y cultura libre.",
+      "comunidad": "Vínculo, barrio y tejido social."
+    },
+    "center": {
+      "label": "Tú",
+      "blurb": "El punto de partida. Todo proyecto empieza contigo.",
+      "badge": "usuario"
+    }
+  },
+  "projectSection": {
+    "defaultLinkLabel": "Ver todas",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "page": "Página {{n}}"
+  },
+  "projectCard": {
+    "createdBy": "Creado por"
+  },
+  "miniPuzzle": {
+    "complete": "completo",
+    "remaining": "faltan {{remaining}}"
+  },
+  "radar": {
+    "badge": "Radar de posibilidades",
+    "title": "Mapa de proyectos",
+    "description": "Encuentra iniciativas cerca de tu zona, o en cualquier parte del mundo ",
+    "filterAll": "Todas",
+    "viewLabel": "Vista del radar",
+    "views": {
+      "list": "Lista",
+      "map": "Mapa"
+    },
+    "headings": {
+      "map": "Mapa de piezas",
+      "list": "Todas las piezas"
+    },
+    "empty": {
+      "all": "Todavía no hay piezas lanzadas.",
+      "area": "No hay piezas en esta área todavía.",
+      "cta": "Lanza una"
+    },
+    "unmapped": "{{count}} proyecto(s) sin coordenadas no aparecen en el mapa."
+  },
+  "mapView": {
+    "viewProject": "Ver proyecto →"
+  },
+  "ideas": {
+    "badge": "Plantillas que ya han funcionado",
+    "title": "Ideas para arrancar",
+    "description": "Utiliza nuestras plantillas para crear tu propia idea.",
+    "empty": "Pronto habrá plantillas en esta área.",
+    "whatNeeded": "Hace falta:",
+    "useThis": "Usar esta"
+  },
+  "principios": {
+    "badge": "Lo que nos mueve",
+    "title": {
+      "line1": "Una base sólida sobre la que",
+      "line2": "construir algo nuevo"
+    },
+    "description": "No somos una plataforma cualquiera. Estos son los principios que sostienen cada proyecto y que deciden qué tiene cabida aquí y qué no.",
+    "items": [
+      {
+        "title": "Apoyo mutuo, no caridad",
+        "description": "La gente puede utilizar la plataforma para organizarse entre iguales y conseguir cubrir necesidades reales de la vida cotidiana, sin depender de grandes empresas ni esperar a que alguien lo haga por tí.",
+        "quote": "Sostenemos los principios de la Acción Airecta. No se trata de que te ayuden o tu ayudar simplemente. Se trata de que apoyándonos entre tod@s podemos conseguir objetivos más grandes."
+      },
+      {
+        "title": "Piezas que encajan",
+        "description": "Un proyecto no existe hasta que las piezas necesarias se encuentran y deciden iniciarlo. El compromiso surge cuando se dan las condiciones para que funcione.",
+        "quote": "Cada persona, recurso, espacio o conocimiento es una pieza. Aisladas parecen poco; encajadas, crean una estructura sólida que puede alcanzar objetivos más grandes."
+      },
+      {
+        "title": "Sin discriminación",
+        "description": "En nuestra plataforma cabe todo el mundo, y todo tipo de proyectos: menos aquellos que discriminan a otras personas.",
+        "quote": "Esta es una plataforma autónoma y creada desde la iniciativa personal. Por ello tomamos la decisión de cribar todos los proyectos que quieran nacer aquí, para asegurar que sean inclusivos y respetuosos con todas las personas, independientemente de su origen, género, orientación sexual, discapacidad, etc."
+      },
+      {
+        "title": "No ofrecemos servicios",
+        "description": "Appoyo Mutuo no vende servicios, aunque estamos a favor de potenciar el autoempleo. ",
+        "quote": "La plataforma hace que la gente se atreva a crear proyectos, o unirse a ellos. Éstos pueden reportar un beneficio económico a todo el grupo o sólo a algunos miembros. Mientras el grupo esté conforme, la plataforma lo acepta."
+      },
+      {
+        "title": "Autonomía colectiva y vida digna",
+        "description": "Fortalecemos la autonomía colectiva frente a la conformidad impuesta por la falta de alternativas.",
+        "quote": "La gente no es conformista. Simplemente no tiene alternativas prácticas a las que unirse. Si nuestra plataforma consigue que más inicitaivas populares nazcan, estaremos cumpliendo nuestro objetivo."
+      },
+      {
+        "title": "Una red cada vez más grande e integral",
+        "description": "Nuestro objetivo a largo plazo es unir también proyecto entre sí.",
+        "quote": "Imaginamos una extensa red, un ecosistema de proyectos que van cubriendo cada vez más necesidades. Que la dependencia de empresas o estado sea cada vez menos, hasta conseguir una autonomía basada en las personas y los proyectos."
+      }
+    ],
+    "closing": {
+      "line1": "Estos principios son nuestros fundamentos",
+      "line2": "Los que nos han movido a crear Appoyo Mutuo.com",
+      "ctaRadar": "Ver qué podría existir aquí",
+      "ctaCreate": "Lanzar una idea"
+    }
+  },
+  "create": {
+    "title": "Lanzar una idea",
+    "subtitle": "La plataforma no crea proyectos. Hace que la gente se atreva a crearlos.",
+    "steps": {
+      "basics": {
+        "title": "Tu idea",
+        "hint": "Cuenta qué quieres hacer y dónde."
+      },
+      "collective": {
+        "title": "Cómo se hace realidad",
+        "hint": "Qué necesitas de la gente y qué ganáis si sale adelante."
+      }
+    },
+    "stepIndicator": "Paso {{current}} de {{total}}",
+    "photo": {
+      "label": "Foto del proyecto",
+      "hint": "Una imagen ayuda a que otras personas se imaginen el proyecto (opcional).",
+      "uploading": "Subiendo…",
+      "change": "Cambiar foto",
+      "upload": "Subir foto"
+    },
+    "name": {
+      "label": "Nombre del proyecto",
+      "placeholder": "Ej. Grupo de consumo de Carabanchel"
+    },
+    "description": {
+      "label": "¿Qué necesidad cotidiana quieres cubrir?",
+      "placeholder": "Ej. Comer sano sin depender solo de supermercados, cuidar a mayores del barrio, tener un espacio donde reparar bicis…"
+    },
+    "area": {
+      "label": "Área de la vida"
+    },
+    "neighborhood": {
+      "label": "Barrio / zona",
+      "placeholder": "Ej. Carabanchel, Madrid"
+    },
+    "address": {
+      "label": "Dirección (opcional)",
+      "placeholder": "Calle y número, si ya tienes un sitio concreto",
+      "hint": "Con calle y barrio situamos un pin en el mapa. Si solo pones el barrio, el pin queda cerca del centro de esa zona."
+    },
+    "contribution": {
+      "label": "Qué aports"
+    },
+    "peopleNeeded": {
+      "label": "¿Cuántas personas hacen falta?"
+    },
+    "pdf": {
+      "label": "PDF informativo (opcional)",
+      "hint": "Un documento que explique el proyecto y por qué merece la pena sumarse (máx. unos MB).",
+      "uploading": "Subiendo PDF…",
+      "change": "Cambiar PDF",
+      "upload": "Subir PDF",
+      "view": "Ver PDF subido"
+    },
+    "whatNeeded": {
+      "label": "¿Qué hace falta para que exista de verdad?",
+      "placeholder": "Personas con ganas, un local, herramientas, turnos fijos, un poco de dinero inicial…"
+    },
+    "conditions": {
+      "label": "Condiciones mínimas para activarlo",
+      "placeholder": "Ej. Al menos 8 personas comprometidas y un espacio cedido dos tardes a la semana"
+    },
+    "whatHappens": {
+      "label": "Si se activa, ¿qué cambia en el día a día?",
+      "placeholder": "Ej. Cestas semanales a precio justo, turnos de cuidados entre vecinos, taller abierto los sábados…"
+    },
+    "mutualBenefit": {
+      "label": "¿Qué gana quien se suma? (beneficio mutuo)",
+      "placeholder": "No es un servicio: cuenta qué se recibe y qué hay que aportar.",
+      "descriptionPrefix": "Qué ganamos juntas: {{text}}"
+    },
+    "back": "Atrás",
+    "next": "Siguiente",
+    "submit": "Lanzar la idea",
+    "submitting": "Lanzando…",
+    "disclaimer": "Appoyo Mutuo no admite proyectos que promuevan violencia, discriminación o explotación.",
+    "review": {
+      "title": "Tu idea será analizada",
+      "description": "Recibirás una respuesta en breve. Hasta entonces no aparece en el radar: así cuidamos que lo publicado encaje con los principios de la plataforma.",
+      "ok": "Entendido"
+    }
+  },
+  "project": {
+    "back": "Volver",
+    "notFound": "Esta pieza ya no está.",
+    "backToRadar": "Volver al radar",
+    "moderation": {
+      "rejected": "Esta idea no se ha publicado en la plataforma.",
+      "pending": "Esta idea está en revisión. Todavía no aparece en el radar.",
+      "goToAdmin": "Ir a administración"
+    },
+    "owner": "Eres quien creó este proyecto",
+    "launchedBy": "Lanzado por",
+    "anonymousCreator": "Una persona del ecosistema",
+    "progress": {
+      "pieces": "{{joined}} de {{needed}} piezas",
+      "remaining": "faltan {{remaining}}",
+      "criticalMass": "masa crítica alcanzada"
+    },
+    "members": {
+      "one": "{{count}} persona se ha sumado",
+      "other": "{{count}} personas se han sumado"
+    },
+    "info": {
+      "location": "Ubicación",
+      "locationEmpty": "Sin especificar",
+      "contribution": "Aporte"
+    },
+    "fields": {
+      "whatNeeded": "Qué hace falta para existir",
+      "conditions": "Condiciones para activarse",
+      "whatHappens": "Qué pasará si se activa",
+      "pdfTitle": "Documento informativo",
+      "pdfDownload": "Descargar PDF"
+    },
+    "actions": {
+      "edit": "Editar",
+      "alreadyJoined": "Ya eres pieza",
+      "cannotJoinYet": "Aún no se puede sumar",
+      "complete": "Proyecto completo",
+      "join": "Sumarme",
+      "loginToJoin": "Entrar para sumarme",
+      "similar": "Ver Similares",
+      "similarCreate": "Lanzar algo parecido"
+    }
+  },
+  "projectEdit": {
+    "title": "Editar proyecto",
+    "photo": "Foto",
+    "photoUploading": "Subiendo…",
+    "photoChange": "Cambiar foto",
+    "photoUpload": "Subir foto",
+    "titleLabel": "Título",
+    "description": "¿Qué necesidad cubre?",
+    "area": "Área",
+    "contribution": "Tipo de aporte",
+    "status": "Estado",
+    "peopleNeeded": "Personas necesarias",
+    "neighborhood": "Barrio / zona",
+    "address": "Dirección",
+    "addressPlaceholder": "Calle, número…",
+    "pdf": "PDF informativo",
+    "pdfUploading": "Subiendo…",
+    "pdfChange": "Cambiar PDF",
+    "pdfUpload": "Subir PDF",
+    "pdfView": "Ver PDF",
+    "whatNeeded": "Qué hace falta para existir",
+    "conditions": "Condiciones para activarse",
+    "whatHappens": "Qué pasará si se activa",
+    "delete": "Eliminar proyecto",
+    "confirmDelete": "Confirmar",
+    "cancel": "Cancelar",
+    "save": "Guardar cambios"
+  },
+  "workspace": {
+    "badge": "Mi Espacio",
+    "title": "Tu espacio de organización",
+    "description": "Coordina los proyectos en los que participas: tareas, anuncios y chat de grupo.",
+    "create": "Lanzar una idea",
+    "tabs": {
+      "created": "Creados por mí",
+      "participating": "Participo en"
+    },
+    "empty": {
+      "created": "Aún no has lanzado ningún proyecto.",
+      "participating": "Aún no te has sumado a ningún proyecto."
+    }
+  },
+  "workspaceCard": {
+    "pending": "En revisión",
+    "rejected": "No publicada",
+    "createdBy": "Creado por",
+    "edit": "Editar"
+  },
+  "workspaceDialog": {
+    "tabs": {
+      "ficha": "Ficha",
+      "tareas": "Tareas",
+      "anuncios": "Anuncios",
+      "chat": "Chat"
+    }
+  },
+  "workspaceFicha": {
+    "template": "Plantilla: {{name}}",
+    "descriptionLabel": "¿Qué necesidad cubre?",
+    "descriptionEmpty": "Sin descripción",
+    "launchedBy": "Lanzado por",
+    "anonymousCreator": "Una persona del ecosistema",
+    "pieces": "{{joined}} de {{needed}} piezas",
+    "remaining": "faltan {{remaining}}",
+    "criticalMass": "masa crítica alcanzada",
+    "members": {
+      "one": "{{count}} persona se ha sumado",
+      "other": "{{count}} personas se han sumado"
+    },
+    "neighborhood": "Barrio / zona",
+    "neighborhoodEmpty": "Sin especificar",
+    "address": "Dirección",
+    "addressEmpty": "No indicada",
+    "contribution": "Tipo de aporte",
+    "locationSummary": "Ubicación (resumen)",
+    "locationEmpty": "—",
+    "coordinates": "Coordenadas: {{lat}}, {{lng}}",
+    "whatNeeded": "Qué hace falta para existir",
+    "conditions": "Condiciones para activarse",
+    "whatHappens": "Qué pasará si se activa",
+    "pdfTitle": "Documento informativo",
+    "pdfDownload": "Descargar PDF",
+    "noPdf": "Sin PDF informativo",
+    "noPhoto": "Sin foto de proyecto",
+    "openPublic": "Abrir ficha pública",
+    "edit": "Editar",
+    "delete": "Eliminar proyecto",
+    "confirmDelete": "Confirmar"
+  },
+  "tasks": {
+    "columns": {
+      "todo": "Pendientes",
+      "doing": "En marcha",
+      "done": "Hechas"
+    },
+    "placeholder": "Añadir una tarea…",
+    "add": "Añadir",
+    "delete": "Borrar tarea",
+    "dropHere": "Arrastra aquí",
+    "hint": "Arrastra las tareas entre columnas para cambiar su estado."
+  },
+  "announcements": {
+    "placeholder": "Escribe un anuncio para el grupo…",
+    "publish": "Publicar",
+    "empty": "Aún no hay anuncios. Publica el primero.",
+    "delete": "Borrar anuncio"
+  },
+  "chat": {
+    "placeholder": "Escribe un mensaje…",
+    "empty": "Sin mensajes todavía. Empieza la conversación.",
+    "someone": "Alguien",
+    "send": "Enviar",
+    "loadError": "No se pudieron cargar los mensajes",
+    "sendError": "No se pudo enviar el mensaje"
+  },
+  "profile": {
+    "loginRequired": "Necesitas entrar para ver tu perfil.",
+    "loginGoogle": "Entrar con Google",
+    "title": "Mi perfil",
+    "description": "Así te verá quien quiera saber más sobre ti antes de unirse a una iniciativa contigo.",
+    "fullName": {
+      "label": "Nombre visible",
+      "placeholder": "Tu nombre"
+    },
+    "bio": {
+      "label": "Biografía",
+      "placeholder": "Cuéntanos quién eres, qué te mueve, en qué crees..."
+    },
+    "neighborhood": {
+      "label": "Barrio / Zona",
+      "placeholder": "¿Dónde sueles moverte?"
+    },
+    "areas": {
+      "label": "Áreas que te interesan"
+    },
+    "skills": {
+      "label": "Qué sabes hacer",
+      "placeholder": "Oficios, conocimientos, herramientas que dominas..."
+    },
+    "offer": {
+      "label": "Qué puedes aportar",
+      "placeholder": "Tiempo, espacio, dinero, conocimiento..."
+    },
+    "seek": {
+      "label": "Qué buscas",
+      "placeholder": "Qué tipo de proyectos te interesan..."
+    },
+    "save": "Guardar perfil"
+  },
+  "publicProfile": {
+    "back": "Volver",
+    "notCompleted": "Esta persona aún no ha completado su perfil.",
+    "interests": "Le interesa",
+    "skills": "Qué sabe hacer",
+    "offer": "Qué puede aportar",
+    "seek": "Qué busca",
+    "created": "Piezas que ha lanzado",
+    "joined": "Se ha sumado a"
+  },
+  "personHover": {
+    "defaultName": "Persona del ecosistema",
+    "viewProfile": "Ver perfil"
+  },
+  "admin": {
+    "badge": "Administración",
+    "title": "Cuidar la plataforma",
+    "description": "Revisa las ideas antes de que salgan al radar, y consulta quién forma parte de Appoyo Mutuo.",
+    "tabs": {
+      "pending": "Por revisar",
+      "projects": "Proyectos",
+      "users": "Personas"
+    },
+    "stats": {
+      "pending": "Por revisar",
+      "published": "Publicados",
+      "people": "Personas"
+    },
+    "empty": {
+      "pending": "No hay ideas esperando revisión.",
+      "projects": "Ningún proyecto coincide con los filtros.",
+      "users": "Ninguna persona coincide con los filtros."
+    },
+    "filters": {
+      "searchProjects": "Buscar por título o barrio…",
+      "searchUsers": "Buscar por nombre o email…",
+      "from": "Desde",
+      "to": "Hasta",
+      "signedUpFrom": "Inscrito desde",
+      "allAreas": "Todas las áreas",
+      "anyStatus": "Cualquier estado"
+    },
+    "moderation": {
+      "pending": "Pendiente",
+      "approved": "Publicado",
+      "rejected": "Rechazado"
+    },
+    "usersTable": {
+      "name": "Nombre",
+      "email": "Email",
+      "neighborhood": "Barrio",
+      "signedUp": "Alta",
+      "lastAccess": "Último acceso",
+      "noName": "Sin nombre",
+      "adminBadge": "admin"
+    },
+    "projectsTable": {
+      "project": "Proyecto",
+      "area": "Área",
+      "author": "Quién",
+      "date": "Fecha",
+      "status": "Estado",
+      "actions": "Acciones",
+      "approve": "Aprobar",
+      "reject": "Rechazar"
+    },
+    "rejectDialog": {
+      "title": "No publicar esta idea",
+      "description": "{{title}} no saldrá en el radar. Quien la lanzó podrá verla en su espacio.",
+      "notePlaceholder": "Motivo (opcional, solo lo veis vosotras de momento)",
+      "cancel": "Cancelar",
+      "confirm": "Rechazar"
+    },
+    "errors": {
+      "loadProjects": "No se pudieron cargar los proyectos.",
+      "loadUsers": "No se pudo cargar el listado de personas. ¿Has ejecutado el SQL de moderación en Supabase?",
+      "updateProject": "No se pudo actualizar el proyecto."
+    }
+  },
+  "privacy": {
+    "title": "Privacidad",
+    "intro": "Appoyo Mutuo es un proyecto social sin ánimo de lucro. Tratamos los datos mínimos necesarios para que la comunidad pueda organizarse.",
+    "dataTitle": "Qué datos guardamos",
+    "dataItems": [
+      "Cuenta: email y nombre (si usas Google u otro proveedor).",
+      "Perfil público: biografía, barrio, intereses, lo que ofreces/buscas.",
+      "Proyectos, membresías, tareas, anuncios y mensajes de los espacios en los que participas.",
+      "Imágenes que subas (avatar o foto de proyecto)."
+    ],
+    "purposeTitle": "Para qué",
+    "purposeText": "Autenticarte, mostrar proyectos, permitir unirte a iniciativas y coordinar el trabajo en grupo. No vendemos datos ni hacemos publicidad dirigida.",
+    "hostingTitle": "Dónde se alojan",
+    "hostingText": "Backend y base de datos en Supabase; frontend en Cloudflare Pages (u otro host que elijáis). Preferimos región UE cuando esté disponible.",
+    "rightsTitle": "Tus derechos",
+    "rightsText": "Puedes editar tu perfil, borrar contenidos que hayas creado (según permisos) y solicitar la eliminación de tu cuenta escribiendo a quien administre la instancia. Actualizaremos esta página con un contacto formal cuando esté definido.",
+    "backHome": "Volver al inicio"
+  },
+  "auth": {
+    "login": {
+      "title": "Bienvenido de nuevo",
+      "subtitle": "Inicia sesión en tu cuenta",
+      "continueGoogle": "Continuar con Google",
+      "or": "o",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "tucorreo@ejemplo.com",
+      "passwordLabel": "Contraseña",
+      "passwordPlaceholder": "••••••••",
+      "forgotPassword": "¿Has olvidado la contraseña?",
+      "submit": "Iniciar sesión",
+      "submitting": "Entrando…",
+      "noAccount": "¿Aún no tienes cuenta?",
+      "createOne": "Crear una",
+      "errorInvalid": "Correo o contraseña incorrectos"
+    },
+    "register": {
+      "title": "Crea tu cuenta",
+      "subtitle": "Regístrate para empezar",
+      "continueGoogle": "Continuar con Google",
+      "or": "o",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "tucorreo@ejemplo.com",
+      "passwordLabel": "Contraseña",
+      "confirmLabel": "Confirmar contraseña",
+      "passwordPlaceholder": "••••••••",
+      "submit": "Crear cuenta",
+      "submitting": "Creando cuenta…",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "loginLink": "Inicia sesión",
+      "verify": {
+        "title": "Verifica tu correo",
+        "subtitle": "Te hemos enviado un código a {{email}}",
+        "submit": "Verificar",
+        "submitting": "Verificando…",
+        "noCode": "¿No te ha llegado el código?",
+        "resend": "Reenviar",
+        "resentTitle": "Código enviado",
+        "resentDescription": "Revisa tu correo: te hemos enviado un código nuevo."
+      },
+      "errors": {
+        "passwordMismatch": "Las contraseñas no coinciden",
+        "failed": "No se pudo completar el registro",
+        "invalidCode": "El código de verificación no es válido",
+        "resendFailed": "No se pudo reenviar el código"
+      }
+    },
+    "forgot": {
+      "title": "Restablecer contraseña",
+      "subtitle": "Te enviaremos un enlace para restablecerla",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "tucorreo@ejemplo.com",
+      "submit": "Enviar enlace",
+      "submitting": "Enviando…",
+      "sent": "Si existe una cuenta con ese correo, recibirás en breve un enlace para restablecer la contraseña.",
+      "backToLogin": "Volver a iniciar sesión"
+    },
+    "reset": {
+      "title": "Nueva contraseña",
+      "subtitle": "Introduce tu nueva contraseña",
+      "newPasswordLabel": "Nueva contraseña",
+      "confirmLabel": "Confirmar contraseña",
+      "passwordPlaceholder": "••••••••",
+      "submit": "Restablecer contraseña",
+      "submitting": "Restableciendo…",
+      "invalidTitle": "Enlace no válido",
+      "invalidSubtitle": "Este enlace para restablecer la contraseña falta o no es válido",
+      "invalidBody": "El enlace que has usado parece estar incompleto. Solicita un nuevo correo para restablecer la contraseña.",
+      "requestNew": "Solicitar un enlace nuevo",
+      "errors": {
+        "passwordMismatch": "Las contraseñas no coinciden",
+        "failed": "No se pudo restablecer la contraseña"
+      }
+    },
+    "callback": {
+      "error": "Error de autenticación",
+      "noSession": "No se pudo completar el inicio de sesión",
+      "backToLogin": "Volver al inicio de sesión"
+    },
+    "oauth": {
+      "title": "Autorizar acceso",
+      "subtitle": "{{client}} quiere acceder a {{app}} en tu nombre",
+      "loading": "Cargando…",
+      "defaultClient": "Un cliente de IA",
+      "defaultApp": "esta aplicación",
+      "toolsIntro": "Podrá usar estas herramientas en {{app}}:",
+      "noTools": "No se solicita ninguna herramienta",
+      "deny": "Denegar",
+      "approve": "Aprobar",
+      "granted": "Acceso concedido",
+      "denied": "Acceso denegado",
+      "returnToClient": "Puedes volver a {{client}} y cerrar esta ventana.",
+      "reconnectTitle": "Hay que volver a conectar",
+      "reconnectDefault": "Esta autorización ya no se puede completar. Vuelve a conectar desde tu cliente de IA para intentarlo de nuevo.",
+      "errors": {
+        "invalidLink": "Este enlace de autorización no es válido o ha caducado.",
+        "loadFailed": "No se pudo cargar esta solicitud de autorización. Inténtalo de nuevo.",
+        "completeFailed": "No se pudo completar la autorización. Inténtalo de nuevo."
+      }
+    }
+  },
+  "errors": {
+    "generic": "Algo ha salido mal. Inténtalo de nuevo.",
+    "notFound": "No encontrado",
+    "notAuthenticated": "No has iniciado sesión",
+    "notAllowed": "No tienes permiso para hacer esto",
+    "notSupported": "Operación no admitida",
+    "pageNotFound": {
+      "title": "Página no encontrada",
+      "description": "No se ha encontrado la página «{{name}}» en esta aplicación.",
+      "adminNoteTitle": "Nota para administración",
+      "adminNoteText": "Es posible que esta página aún no esté implementada.",
+      "goHome": "Ir al inicio"
+    },
+    "userNotRegistered": {
+      "title": "Acceso restringido",
+      "description": "No estás registrada para usar esta aplicación. Ponte en contacto con quien la administra para solicitar acceso.",
+      "intro": "Si crees que se trata de un error, puedes:",
+      "tips": [
+        "Comprobar que has entrado con la cuenta correcta",
+        "Contactar con quien administra la aplicación para pedir acceso",
+        "Cerrar sesión y volver a entrar"
+      ]
+    }
+  },
+  "common": {
+    "loading": "Cargando…",
+    "all": "Todas",
+    "back": "Volver",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "save": "Guardar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "send": "Enviar",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "yes": "Sí",
+    "no": "No",
+    "emptyValue": "—"
+  }
+}

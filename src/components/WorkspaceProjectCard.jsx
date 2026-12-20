@@ -8,6 +8,7 @@ import MiniPuzzleCount from "@/components/MiniPuzzle";
 import PersonHover from "@/components/PersonHover";
 import { Image } from "@/components/ui/image";
 import { moderationStatus, MODERATION } from "@/lib/moderation";
+import { t } from "@/lib/i18n";
 
 export default function WorkspaceProjectCard({ project, index = 0, onOpen, onEdit }) {
   const area = areaMeta(project.area);
@@ -56,12 +57,12 @@ export default function WorkspaceProjectCard({ project, index = 0, onOpen, onEdi
               <StatusBadge status={project.status} />
               {moderationStatus(project) === MODERATION.PENDING && (
                 <span className="inline-flex px-2 py-1 rounded-full bg-amber-100 text-amber-800 text-[0.7rem] font-medium">
-                  En revisión
+                  {t("workspaceCard.pending")}
                 </span>
               )}
               {moderationStatus(project) === MODERATION.REJECTED && (
                 <span className="inline-flex px-2 py-1 rounded-full bg-rose-100 text-rose-800 text-[0.7rem] font-medium">
-                  No publicada
+                  {t("workspaceCard.rejected")}
                 </span>
               )}
             </div>
@@ -88,7 +89,7 @@ export default function WorkspaceProjectCard({ project, index = 0, onOpen, onEdi
 
               {project.created_by_id && (
                 <div className="flex items-center gap-1.5 text-xs min-w-0">
-                  <span className="text-muted-foreground shrink-0">Creado por</span>
+                  <span className="text-muted-foreground shrink-0">{t("workspaceCard.createdBy")}</span>
                   <PersonHover
                     userId={project.created_by_id}
                     size="xs"
@@ -118,7 +119,7 @@ export default function WorkspaceProjectCard({ project, index = 0, onOpen, onEdi
                   className="ui-cta group w-full inline-flex items-center justify-center gap-1.5 bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm font-medium piece-cut"
                 >
                   <Pencil className="w-4 h-4 transition-transform group-hover:rotate-12" />
-                  Editar
+                  {t("workspaceCard.edit")}
                 </button>
               )}
             </div>

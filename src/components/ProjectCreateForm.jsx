@@ -9,6 +9,7 @@ import { Image } from "@/components/ui/image";
 import { AREAS, CONTRIBUTIONS, areaMeta } from "@/lib/appData";
 import { cn } from "@/lib/utils";
 import { resolveProjectCoords } from "@/lib/geocode";
+import { t } from "@/lib/i18n";
 import {
   Dialog,
   DialogContent,
@@ -19,18 +20,7 @@ import {
 } from "@/components/ui/dialog";
 
 /** Dos pasos: identidad + cómo se hace realidad (sin “quién manda”). */
-const STEPS = [
-  {
-    key: "basics",
-    title: "Tu idea",
-    hint: "Cuenta qué queréis hacer juntas y dónde.",
-  },
-  {
-    key: "collective",
-    title: "Cómo se hace realidad",
-    hint: "Qué necesitáis de la gente del barrio y qué ganáis juntas si sale adelante.",
-  },
-];
+const STEPS = [{ key: "basics" }, { key: "collective" }];
 
 export default function ProjectCreateForm() {
   const navigate = useNavigate();
@@ -100,7 +90,7 @@ export default function ProjectCreateForm() {
     try {
       const description = [
         form.description,
-        form.mutual_benefit && `Qué ganamos juntas: ${form.mutual_benefit}`,
+        form.mutual_benefit && t("create.mutualBenefit.descriptionPrefix", { text: form.mutual_benefit }),
       ]
         .filter(Boolean)
         .join("\n\n");
@@ -168,14 +158,14 @@ export default function ProjectCreateForm() {
             {step === 0 && (
               <div className="space-y-5">
                 <div>
-                  <h2 className="font-heading text-xl font-semibold mb-1">{STEPS[0].title}</h2>
-                  <p className="text-sm text-muted-foreground mb-5">{STEPS[0].hint}</p>
+                  <h2 className="font-heading text-xl font-semibold mb-1">{t("create.steps.basics.title")}</h2>
+                  <p className="text-sm text-muted-foreground mb-5">{t("create.steps.basics.hint")}</p>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-1.5">Foto del proyecto</label>
+                  <label className="block text-sm font-medium mb-1.5">{t("create.photo.label")}</label>
                   <p className="text-xs text-muted-foreground mb-2">
-                    Una imagen ayuda a que otras personas se imaginen el proyecto (opcional).
+                    {t("create.photo.hint")}
                   </p>
                   <div className="flex items-center gap-4">
                     <div className="w-24 h-24 rounded-md overflow-hidden border border-dashed border-border grid place-items-center bg-muted/40 shrink-0">
@@ -188,12 +178,12 @@ export default function ProjectCreateForm() {
                     <label className="cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
                       {uploading ? (
                         <>
-                          <Loader2 className="w-4 h-4 animate-spin" /> Subiendo…
+                          <Loader2 className="w-4 h-4 animate-spin" /> {t("create.photo.uploading")}
                         </>
                       ) : form.image_url ? (
-                        "Cambiar foto"
+                        t("create.photo.change")
                       ) : (
-                        "Subir foto"
+                        t("create.photo.upload")
                       )}
                       <input
                         type="file"
@@ -207,30 +197,30 @@ export default function ProjectCreateForm() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-1.5">Nombre del proyecto</label>
+                  <label className="block text-sm font-medium mb-1.5">{t("create.name.label")}</label>
                   <input
                     value={form.title}
                     onChange={(e) => set("title", e.target.value)}
-                    placeholder="Ej. Grupo de consumo de Carabanchel"
+                    placeholder={t("create.name.placeholder")}
                     className="w-full px-4 py-2.5 rounded-md border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-accent/30"
                   />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium mb-1.5">
-                    ¿Qué necesidad cotidiana queréis cubrir juntas?
+                    {t("create.description.label")}
                   </label>
                   <AutoTextarea
                     value={form.description}
                     onChange={(e) => set("description", e.target.value)}
                     minRows={3}
-                    placeholder="Ej. Comer sano sin depender solo de supermercados, cuidar a mayores del bloque, tener un espacio donde reparar bicis…"
+                    placeholder={t("create.description.placeholder")}
                   />
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium mb-1.5">Área de la vida</label>
+                    <label className="block text-sm font-medium mb-1.5">{t("create.area.label")}</label>
                     <select
                       value={form.area}
                       onChange={(e) => set("area", e.target.value)}
@@ -245,34 +235,33 @@ export default function ProjectCreateForm() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-1.5">
-                      Barrio / zona <span className="text-destructive">*</span>
+                      {t("create.neighborhood.label")} <span className="text-destructive">*</span>
                     </label>
                     <input
                       value={form.neighborhood}
                       onChange={(e) => set("neighborhood", e.target.value)}
-                      placeholder="Ej. Carabanchel, Madrid"
+                      placeholder={t("create.neighborhood.placeholder")}
                       className="w-full px-4 py-2.5 rounded-md border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-accent/30"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-1.5">Dirección (opcional)</label>
+                  <label className="block text-sm font-medium mb-1.5">{t("create.address.label")}</label>
                   <input
                     value={form.address}
                     onChange={(e) => set("address", e.target.value)}
-                    placeholder="Calle y número, si ya tenéis un sitio concreto"
+                    placeholder={t("create.address.placeholder")}
                     className="w-full px-4 py-2.5 rounded-md border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-accent/30"
                   />
                   <p className="text-xs text-muted-foreground mt-1">
-                    Con calle y barrio situamos un pin en el mapa. Si solo pones el barrio, el pin
-                    queda cerca del centro de esa zona.
+                    {t("create.address.hint")}
                   </p>
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium mb-1.5">Qué aportáis sobre todo</label>
+                    <label className="block text-sm font-medium mb-1.5">{t("create.contribution.label")}</label>
                     <select
                       value={form.contribution_type}
                       onChange={(e) => set("contribution_type", e.target.value)}
@@ -287,7 +276,7 @@ export default function ProjectCreateForm() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-1.5">
-                      ¿Cuántas personas hacéis falta?
+                      {t("create.peopleNeeded.label")}
                     </label>
                     <input
                       type="number"
@@ -301,21 +290,20 @@ export default function ProjectCreateForm() {
 
                 <div>
                   <label className="block text-sm font-medium mb-1.5">
-                    PDF informativo (opcional)
+                    {t("create.pdf.label")}
                   </label>
                   <p className="text-xs text-muted-foreground mb-2">
-                    Un documento que explique el proyecto y por qué merece la pena sumarse (máx.
-                    unos MB).
+                    {t("create.pdf.hint")}
                   </p>
                   <label className="cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
                     {uploadingPdf ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin" /> Subiendo PDF…
+                        <Loader2 className="w-4 h-4 animate-spin" /> {t("create.pdf.uploading")}
                       </>
                     ) : (
                       <>
                         <FileText className="w-4 h-4" />
-                        {form.info_pdf_url ? "Cambiar PDF" : "Subir PDF"}
+                        {form.info_pdf_url ? t("create.pdf.change") : t("create.pdf.upload")}
                       </>
                     )}
                     <input
@@ -333,7 +321,7 @@ export default function ProjectCreateForm() {
                       rel="noreferrer"
                       className="block mt-2 text-xs text-primary hover:underline truncate"
                     >
-                      Ver PDF subido
+                      {t("create.pdf.view")}
                     </a>
                   )}
                 </div>
@@ -343,55 +331,55 @@ export default function ProjectCreateForm() {
             {step === 1 && (
               <div className="space-y-5">
                 <div>
-                  <h2 className="font-heading text-xl font-semibold mb-1">{STEPS[1].title}</h2>
-                  <p className="text-sm text-muted-foreground mb-5">{STEPS[1].hint}</p>
+                  <h2 className="font-heading text-xl font-semibold mb-1">{t("create.steps.collective.title")}</h2>
+                  <p className="text-sm text-muted-foreground mb-5">{t("create.steps.collective.hint")}</p>
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium mb-1.5">
-                    ¿Qué hace falta para que exista de verdad?
+                    {t("create.whatNeeded.label")}
                   </label>
                   <AutoTextarea
                     value={form.what_needed}
                     onChange={(e) => set("what_needed", e.target.value)}
                     minRows={3}
-                    placeholder="Personas con ganas, un local, herramientas, turnos fijos, un poco de dinero inicial…"
+                    placeholder={t("create.whatNeeded.placeholder")}
                   />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium mb-1.5">
-                    Condiciones mínimas para activarlo
+                    {t("create.conditions.label")}
                   </label>
                   <AutoTextarea
                     value={form.conditions}
                     onChange={(e) => set("conditions", e.target.value)}
                     minRows={2}
-                    placeholder="Ej. Al menos 8 personas comprometidas y un espacio cedido dos tardes a la semana"
+                    placeholder={t("create.conditions.placeholder")}
                   />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium mb-1.5">
-                    Si se activa, ¿qué cambia en el día a día?
+                    {t("create.whatHappens.label")}
                   </label>
                   <AutoTextarea
                     value={form.what_happens}
                     onChange={(e) => set("what_happens", e.target.value)}
                     minRows={2}
-                    placeholder="Ej. Cestas semanales a precio justo, turnos de cuidados entre vecinos, taller abierto los sábados…"
+                    placeholder={t("create.whatHappens.placeholder")}
                   />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium mb-1.5">
-                    ¿Qué gana quien se suma? (beneficio mutuo)
+                    {t("create.mutualBenefit.label")}
                   </label>
                   <AutoTextarea
                     value={form.mutual_benefit}
                     onChange={(e) => set("mutual_benefit", e.target.value)}
                     minRows={2}
-                    placeholder="No es un servicio: contad qué recibís y qué aportáis juntas (comida, compañía, aprendizaje, autonomía…)"
+                    placeholder={t("create.mutualBenefit.placeholder")}
                   />
                 </div>
               </div>
@@ -404,11 +392,11 @@ export default function ProjectCreateForm() {
                   onClick={() => setStep((s) => s - 1)}
                   className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
                 >
-                  <ArrowLeft className="w-4 h-4" /> Atrás
+                  <ArrowLeft className="w-4 h-4" /> {t("create.back")}
                 </button>
               ) : (
                 <span className="text-xs text-muted-foreground">
-                  Paso {step + 1} de {STEPS.length}
+                  {t("create.stepIndicator", { current: step + 1, total: STEPS.length })}
                 </span>
               )}
 
@@ -420,7 +408,7 @@ export default function ProjectCreateForm() {
                   className="ui-cta group inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-md font-medium disabled:opacity-50 piece-cut"
                 >
                   <Check className="w-4 h-4 transition-transform group-hover:scale-110" />
-                  <span>{saving ? "Lanzando…" : "Lanzar la idea"}</span>
+                  <span>{saving ? t("create.submitting") : t("create.submit")}</span>
                 </button>
               ) : (
                 <button
@@ -429,7 +417,7 @@ export default function ProjectCreateForm() {
                   disabled={!canNext}
                   className="ui-cta group inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-md font-medium disabled:opacity-40 piece-cut"
                 >
-                  <span>Siguiente</span>{" "}
+                  <span>{t("create.next")}</span>{" "}
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </button>
               )}
@@ -439,16 +427,15 @@ export default function ProjectCreateForm() {
       </motion.div>
 
       <p className="text-xs text-muted-foreground text-center mt-6">
-        Appoyo Mutuo no admite proyectos que promuevan violencia, discriminación o explotación.
+        {t("create.disclaimer")}
       </p>
 
       <Dialog open={reviewOpen} onOpenChange={(open) => !open && navigate("/area")}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Tu idea será analizada</DialogTitle>
+            <DialogTitle>{t("create.review.title")}</DialogTitle>
             <DialogDescription>
-              Recibirás una respuesta en breve. Hasta entonces no aparece en el radar:
-              así cuidamos que lo publicado encaje con los principios de la plataforma.
+              {t("create.review.description")}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -457,7 +444,7 @@ export default function ProjectCreateForm() {
               onClick={() => navigate("/area")}
               className="ui-cta inline-flex items-center justify-center bg-primary text-primary-foreground px-5 py-2.5 rounded-md font-medium"
             >
-              Entendido
+              {t("create.review.ok")}
             </button>
           </DialogFooter>
         </DialogContent>

@@ -3,6 +3,7 @@ import { Send, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import PersonHover from "@/components/PersonHover";
 import moment from "moment";
+import { t } from "@/lib/i18n";
 
 export default function ProjectChat({ projectId }) {
   const [messages, setMessages] = useState([]);
@@ -29,7 +30,7 @@ export default function ProjectChat({ projectId }) {
         console.error("Chat load failed:", err);
         if (!cancelled) {
           setMessages([]);
-          setError(err?.message || "No se pudieron cargar los mensajes");
+          setError(err?.message || t("chat.loadError"));
         }
       } finally {
         if (!cancelled) setLoading(false);
@@ -80,7 +81,7 @@ export default function ProjectChat({ projectId }) {
       setText("");
     } catch (err) {
       console.error("Chat send failed:", err);
-      setError(err?.message || "No se pudo enviar el mensaje");
+      setError(err?.message || t("chat.sendError"));
     } finally {
       setSending(false);
     }
@@ -97,7 +98,7 @@ export default function ProjectChat({ projectId }) {
           <div className="text-center py-10 text-destructive text-sm px-4">{error}</div>
         ) : messages.length === 0 ? (
           <div className="text-center py-10 text-muted-foreground">
-            <p className="text-sm">Sin mensajes todavía. Empieza la conversación.</p>
+            <p className="text-sm">{t("chat.empty")}</p>
           </div>
         ) : (
           messages.map((m) => (
@@ -111,7 +112,7 @@ export default function ProjectChat({ projectId }) {
                     className="inline-flex items-center"
                   />
                 ) : (
-                  <span className="text-sm font-medium">Alguien</span>
+                  <span className="text-sm font-medium">{t("chat.someone")}</span>
                 )}
                 <span className="text-[0.7rem] text-muted-foreground">
                   {m.created_date ? moment(m.created_date).format("DD MMM HH:mm") : ""}
@@ -133,11 +134,12 @@ export default function ProjectChat({ projectId }) {
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Escribe un mensaje…"
+          placeholder={t("chat.placeholder")}
           className="flex-1 min-w-0 px-3 py-2 rounded-md border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-accent/30"
         />
         <button
           type="submit"
+          aria-label={t("chat.send")}
           disabled={sending || !text.trim()}
           className="ui-cta inline-flex items-center gap-1.5 bg-primary text-primary-foreground px-3 py-2 rounded-md text-sm font-medium disabled:opacity-40 shrink-0"
         >

@@ -8,6 +8,7 @@ import PuzzleCard from "@/components/PuzzleCard";
 import MiniPuzzleCount from "@/components/MiniPuzzle";
 import PersonHover from "@/components/PersonHover";
 import { Image } from "@/components/ui/image";
+import { t } from "@/lib/i18n";
 
 export default function ProjectCard({ project, index = 0 }) {
   const area = areaMeta(project.area);
@@ -76,7 +77,7 @@ export default function ProjectCard({ project, index = 0 }) {
 
               {project.created_by_id && (
                 <div className="flex items-center gap-1.5 text-xs min-w-0">
-                  <span className="text-muted-foreground shrink-0">Creado por</span>
+                  <span className="text-muted-foreground shrink-0">{t("projectCard.createdBy")}</span>
                   <PersonHover
                     userId={project.created_by_id}
                     size="xs"

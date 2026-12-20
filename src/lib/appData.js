@@ -3,32 +3,50 @@ import {
   Carrot, Home, Hammer, HeartHandshake, BookOpen, Leaf, Palette, Users,
   Coins, Clock, MapPin, Lightbulb, Sprout, Search, Zap, CheckCircle2, Puzzle,
 } from "lucide-react";
+import { t } from "@/lib/i18n";
 
-export const AREAS = {
-  subsistencia: { label: "Alimentación", Icon: Carrot, color: "#3C9D5B" },
-  vivienda: { label: "Vivienda", Icon: Home, color: "#C43A4A" },
-  trabajo: { label: "Trabajo", Icon: Hammer, color: "#E57A2E" },
-  cuidados: { label: "Cuidados", Icon: HeartHandshake, color: "#C04A93" },
-  educacion: { label: "Educación", Icon: BookOpen, color: "#7453C8" },
-  salud: { label: "Salud", Icon: Leaf, color: "#2D9AA8" },
-  ocio: { label: "Ocio", Icon: Palette, color: "#D9B326" },
-  comunidad: { label: "Comunidad", Icon: Users, color: "#5B6478" },
+const AREA_DEFS = {
+  subsistencia: { Icon: Carrot, color: "#3C9D5B" },
+  vivienda: { Icon: Home, color: "#C43A4A" },
+  trabajo: { Icon: Hammer, color: "#E57A2E" },
+  cuidados: { Icon: HeartHandshake, color: "#C04A93" },
+  educacion: { Icon: BookOpen, color: "#7453C8" },
+  salud: { Icon: Leaf, color: "#2D9AA8" },
+  ocio: { Icon: Palette, color: "#D9B326" },
+  comunidad: { Icon: Users, color: "#5B6478" },
 };
 
-export const STATUSES = {
-  idea: { label: "Idea lanzada", Icon: Sprout, tone: "muted" },
-  buscando: { label: "Buscando gente", Icon: Search, tone: "accent" },
-  activandose: { label: "A punto de activarse", Icon: Zap, tone: "accent" },
-  funcionando: { label: "Ya funcionando", Icon: CheckCircle2, tone: "green" },
-  necesita_piezas: { label: "Necesita más piezas", Icon: Puzzle, tone: "amber" },
+const STATUS_DEFS = {
+  idea: { Icon: Sprout, tone: "muted" },
+  buscando: { Icon: Search, tone: "accent" },
+  activandose: { Icon: Zap, tone: "accent" },
+  funcionando: { Icon: CheckCircle2, tone: "green" },
+  necesita_piezas: { Icon: Puzzle, tone: "amber" },
 };
 
-export const CONTRIBUTIONS = {
-  dinero: { label: "Dinero", Icon: Coins },
-  tiempo: { label: "Tiempo", Icon: Clock },
-  espacio: { label: "Espacio", Icon: MapPin },
-  conocimiento: { label: "Conocimiento", Icon: Lightbulb },
+const CONTRIBUTION_DEFS = {
+  dinero: { Icon: Coins },
+  tiempo: { Icon: Clock },
+  espacio: { Icon: MapPin },
+  conocimiento: { Icon: Lightbulb },
 };
+
+function localizedMap(defs, prefix) {
+  const out = {};
+  for (const key of Object.keys(defs)) {
+    Object.defineProperty(out, key, {
+      enumerable: true,
+      get() {
+        return { ...defs[key], label: t(`${prefix}.${key}`) };
+      },
+    });
+  }
+  return out;
+}
+
+export const AREAS = localizedMap(AREA_DEFS, "catalog.areas");
+export const STATUSES = localizedMap(STATUS_DEFS, "catalog.statuses");
+export const CONTRIBUTIONS = localizedMap(CONTRIBUTION_DEFS, "catalog.contributions");
 
 export function areaMeta(key) {
   return AREAS[key] || { label: key, Icon: Puzzle, color: "#9A9A9A" };

@@ -12,6 +12,7 @@ import { Image } from "@/components/ui/image";
 import { Loader2, ImagePlus, FileText, Trash2 } from "lucide-react";
 import { AREAS, STATUSES, CONTRIBUTIONS } from "@/lib/appData";
 import { resolveProjectCoords } from "@/lib/geocode";
+import { t } from "@/lib/i18n";
 
 export default function ProjectEditDialog({ project, open, onOpenChange, onSaved, onDeleted }) {
   const [form, setForm] = useState({
@@ -111,12 +112,12 @@ export default function ProjectEditDialog({ project, open, onOpenChange, onSaved
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Editar proyecto</DialogTitle>
+          <DialogTitle>{t("projectEdit.title")}</DialogTitle>
         </DialogHeader>
 
         <div className="grid gap-4">
           <div className="grid gap-1.5">
-            <Label>Foto</Label>
+            <Label>{t("projectEdit.photo")}</Label>
             <div className="flex items-center gap-3">
               <div className="w-16 h-16 rounded-md overflow-hidden border border-dashed grid place-items-center bg-muted/40">
                 {form.image_url ? (
@@ -126,7 +127,7 @@ export default function ProjectEditDialog({ project, open, onOpenChange, onSaved
                 )}
               </div>
               <label className="cursor-pointer text-sm font-medium text-accent hover:underline">
-                {uploading ? "Subiendo…" : form.image_url ? "Cambiar foto" : "Subir foto"}
+                {uploading ? t("projectEdit.photoUploading") : form.image_url ? t("projectEdit.photoChange") : t("projectEdit.photoUpload")}
                 <input
                   type="file"
                   accept="image/*"
@@ -139,12 +140,12 @@ export default function ProjectEditDialog({ project, open, onOpenChange, onSaved
           </div>
 
           <div className="grid gap-1.5">
-            <Label>Título</Label>
+            <Label>{t("projectEdit.titleLabel")}</Label>
             <Input value={form.title} onChange={(e) => set("title", e.target.value)} />
           </div>
 
           <div className="grid gap-1.5">
-            <Label>¿Qué necesidad cubre?</Label>
+            <Label>{t("projectEdit.description")}</Label>
             <AutoTextarea
               minRows={3}
               value={form.description}
@@ -154,7 +155,7 @@ export default function ProjectEditDialog({ project, open, onOpenChange, onSaved
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="grid gap-1.5">
-              <Label>Área</Label>
+              <Label>{t("projectEdit.area")}</Label>
               <Select value={form.area} onValueChange={(v) => set("area", v)}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
@@ -165,7 +166,7 @@ export default function ProjectEditDialog({ project, open, onOpenChange, onSaved
               </Select>
             </div>
             <div className="grid gap-1.5">
-              <Label>Tipo de aporte</Label>
+              <Label>{t("projectEdit.contribution")}</Label>
               <Select value={form.contribution_type} onValueChange={(v) => set("contribution_type", v)}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
@@ -179,7 +180,7 @@ export default function ProjectEditDialog({ project, open, onOpenChange, onSaved
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="grid gap-1.5">
-              <Label>Estado</Label>
+              <Label>{t("projectEdit.status")}</Label>
               <Select value={form.status} onValueChange={(v) => set("status", v)}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
@@ -190,29 +191,29 @@ export default function ProjectEditDialog({ project, open, onOpenChange, onSaved
               </Select>
             </div>
             <div className="grid gap-1.5">
-              <Label>Personas necesarias</Label>
+              <Label>{t("projectEdit.peopleNeeded")}</Label>
               <Input type="number" min={1} value={form.people_needed} onChange={(e) => set("people_needed", e.target.value)} />
             </div>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="grid gap-1.5">
-              <Label>Barrio / zona</Label>
+              <Label>{t("projectEdit.neighborhood")}</Label>
               <Input value={form.neighborhood} onChange={(e) => set("neighborhood", e.target.value)} />
             </div>
             <div className="grid gap-1.5">
-              <Label>Dirección</Label>
-              <Input value={form.address} onChange={(e) => set("address", e.target.value)} placeholder="Calle, número…" />
+              <Label>{t("projectEdit.address")}</Label>
+              <Input value={form.address} onChange={(e) => set("address", e.target.value)} placeholder={t("projectEdit.addressPlaceholder")} />
             </div>
           </div>
 
           <div className="grid gap-1.5">
-            <Label>PDF informativo</Label>
+            <Label>{t("projectEdit.pdf")}</Label>
             <label className="cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline w-fit">
               {uploadingPdf ? (
-                <><Loader2 className="w-4 h-4 animate-spin" /> Subiendo…</>
+                <><Loader2 className="w-4 h-4 animate-spin" /> {t("projectEdit.pdfUploading")}</>
               ) : (
-                <><FileText className="w-4 h-4" />{form.info_pdf_url ? "Cambiar PDF" : "Subir PDF"}</>
+                <><FileText className="w-4 h-4" />{form.info_pdf_url ? t("projectEdit.pdfChange") : t("projectEdit.pdfUpload")}</>
               )}
               <input
                 type="file"
@@ -224,21 +225,21 @@ export default function ProjectEditDialog({ project, open, onOpenChange, onSaved
             </label>
             {form.info_pdf_url && (
               <a href={form.info_pdf_url} target="_blank" rel="noreferrer" className="text-xs text-primary hover:underline truncate">
-                Ver PDF
+                {t("projectEdit.pdfView")}
               </a>
             )}
           </div>
 
           <div className="grid gap-1.5">
-            <Label>Qué hace falta para existir</Label>
+            <Label>{t("projectEdit.whatNeeded")}</Label>
             <AutoTextarea minRows={2} value={form.what_needed} onChange={(e) => set("what_needed", e.target.value)} />
           </div>
           <div className="grid gap-1.5">
-            <Label>Condiciones para activarse</Label>
+            <Label>{t("projectEdit.conditions")}</Label>
             <AutoTextarea minRows={2} value={form.conditions} onChange={(e) => set("conditions", e.target.value)} />
           </div>
           <div className="grid gap-1.5">
-            <Label>Qué pasará si se activa</Label>
+            <Label>{t("projectEdit.whatHappens")}</Label>
             <AutoTextarea minRows={2} value={form.what_happens} onChange={(e) => set("what_happens", e.target.value)} />
           </div>
         </div>
@@ -257,7 +258,7 @@ export default function ProjectEditDialog({ project, open, onOpenChange, onSaved
               ) : (
                 <Trash2 className="w-4 h-4 mr-1.5" />
               )}
-              {confirmDelete ? "Confirmar" : "Eliminar proyecto"}
+              {confirmDelete ? t("projectEdit.confirmDelete") : t("projectEdit.delete")}
             </Button>
           </div>
           <div className="flex justify-end gap-2">
@@ -269,11 +270,11 @@ export default function ProjectEditDialog({ project, open, onOpenChange, onSaved
               }}
               disabled={saving || deleting}
             >
-              Cancelar
+              {t("projectEdit.cancel")}
             </Button>
             <Button onClick={handleSave} disabled={saving || deleting} className="ui-cta">
               {saving && <Loader2 className="w-4 h-4 animate-spin mr-1.5" />}
-              Guardar cambios
+              {t("projectEdit.save")}
             </Button>
           </div>
         </div>

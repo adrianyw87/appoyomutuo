@@ -4,8 +4,9 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
 import { cn } from "@/lib/utils";
+import { t } from "@/lib/i18n";
 
-export default function ProjectSection({ title, subtitle, to = "/radar", linkLabel = "Ver todas", projects = [], loading, emptyText }) {
+export default function ProjectSection({ title, subtitle, to = "/radar", linkLabel = t("projectSection.defaultLinkLabel"), projects = [], loading, emptyText }) {
   const [page, setPage] = useState(0);
   const [perView, setPerView] = useState(3);
 
@@ -95,7 +96,7 @@ export default function ProjectSection({ title, subtitle, to = "/radar", linkLab
                 <button
                   onClick={() => setPage((p) => Math.max(0, p - 1))}
                   disabled={page === 0}
-                  aria-label="Anterior"
+                  aria-label={t("projectSection.previous")}
                   className={cn(
                     "w-9 h-9 grid place-items-center rounded-md border transition-colors",
                     page > 0 ? "border-border hover:border-primary/40 hover:bg-accent-soft text-primary" : "border-border text-muted-foreground/40 cursor-not-allowed"
@@ -106,7 +107,7 @@ export default function ProjectSection({ title, subtitle, to = "/radar", linkLab
                 <button
                   onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
                   disabled={page === pageCount - 1}
-                  aria-label="Siguiente"
+                  aria-label={t("projectSection.next")}
                   className={cn(
                     "w-9 h-9 grid place-items-center rounded-md border transition-colors",
                     page < pageCount - 1 ? "border-border hover:border-primary/40 hover:bg-accent-soft text-primary" : "border-border text-muted-foreground/40 cursor-not-allowed"
@@ -121,7 +122,7 @@ export default function ProjectSection({ title, subtitle, to = "/radar", linkLab
                     <button
                       key={i}
                       onClick={() => setPage(i)}
-                      aria-label={`Página ${i + 1}`}
+                      aria-label={t("projectSection.page", { n: i + 1 })}
                       className={cn(
                         "h-1.5 rounded-full transition-all",
                         i === page ? "w-6 bg-primary" : "w-1.5 bg-muted hover:bg-muted-foreground/40"
