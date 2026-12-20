@@ -11,6 +11,7 @@ import GoogleIcon from "@/components/GoogleIcon";
 import { toast } from "@/components/ui/use-toast";
 import { safeReturnTo } from "@/lib/authReturnTo";
 import { t } from "@/lib/i18n";
+import { friendlyError } from "@/lib/friendlyError";
 
 export default function Register() {
   const [email, setEmail] = useState("");
@@ -37,7 +38,7 @@ export default function Register() {
       }
       setShowOtp(true);
     } catch (err) {
-      setError(err.message || t("auth.register.errors.failed"));
+      setError(friendlyError(err, "auth.register.errors.failed"));
     } finally {
       setLoading(false);
     }
@@ -72,8 +73,15 @@ export default function Register() {
     }
   };
 
-  const handleGoogle = () => {
-    base44.auth.loginWithProvider("google", safeReturnTo());
+  const handleGoogle = async () => {
+    setError("");
+    setLoading(true);
+    try {
+      await base44.auth.loginWithProvider("google", safeReturnTo());
+    } catch (err) {
+      setError(friendlyError(err, "auth.register.errors.failed"));
+      setLoading(false);
+    }
   };
 
   if (showOtp) {

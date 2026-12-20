@@ -20,14 +20,13 @@ export default function ProjectCard({ project, index = 0 }) {
   const running = project.status === "funcionando";
   const accent = area.color;
 
-  const dir = index % 2 === 0 ? -1 : 1;
   return (
     <motion.div
-      initial={{ opacity: 0, y: 26, x: dir * 30, rotate: dir * 5, scale: 0.9 }}
-      whileInView={{ opacity: 1, y: 0, x: 0, rotate: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      whileHover={{ y: -3, scale: 1.005 }}
-      transition={{ type: "spring", stiffness: 190, damping: 19, mass: 0.8, delay: Math.min(index * 0.08, 0.5) }}
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.7, delay: Math.min(index * 0.07, 0.35), ease: [0.22, 1, 0.36, 1] }}
       className="h-full"
     >
       <PuzzleCard accent={accent} status={project.status} active={running} className="h-full">

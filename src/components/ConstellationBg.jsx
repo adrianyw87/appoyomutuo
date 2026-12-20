@@ -1,10 +1,9 @@
 import React, { useEffect, useRef } from "react";
-import { AREAS } from "@/lib/appData";
 
 /**
  * Fondo de partículas flotantes que se conectan entre sí cuando están cerca
  * (efecto constelación). Se renderiza en un canvas a pantalla completa, detrás
- * del contenido. Los puntos usan la paleta de colores de las 8 áreas.
+ * del contenido. Los puntos usan una paleta suave alineada con la marca.
  */
 export default function ConstellationBg({ density = 1 }) {
   const canvasRef = useRef(null);
@@ -15,7 +14,7 @@ export default function ConstellationBg({ density = 1 }) {
     const ctx = canvas.getContext("2d");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const colors = Object.values(AREAS).map((a) => a.color);
+    const colors = ["#1C2859", "#5A78D4", "#6C9EFF", "#3E5BBA"];
     let w = 0;
     let h = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -30,13 +29,13 @@ export default function ConstellationBg({ density = 1 }) {
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round((w * h) / 18000 * density);
+      const count = Math.round((w * h) / 28000 * density);
       particles = new Array(count).fill(0).map(() => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: (Math.random() - 0.5) * 0.22,
-        r: Math.random() * 1.6 + 0.8,
+        vx: (Math.random() - 0.5) * 0.12,
+        vy: (Math.random() - 0.5) * 0.12,
+        r: Math.random() * 1.3 + 0.6,
         color: colors[Math.floor(Math.random() * colors.length)],
       }));
     };
@@ -54,7 +53,7 @@ export default function ConstellationBg({ density = 1 }) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
-        ctx.globalAlpha = 0.55;
+        ctx.globalAlpha = 0.28;
         ctx.fill();
       }
 
@@ -71,7 +70,7 @@ export default function ConstellationBg({ density = 1 }) {
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
             ctx.strokeStyle = a.color;
-            ctx.globalAlpha = (1 - dist / CONNECT) * 0.22;
+            ctx.globalAlpha = (1 - dist / CONNECT) * 0.12;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }

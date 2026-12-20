@@ -37,7 +37,8 @@
     "brand": {
       "first": "Appoyo",
       "second": "Mutuo",
-      "full": "Appoyo Mutuo"
+      "full": "Appoyo Mutuo",
+      "logoAlt": "Logo de Appoyo Mutuo"
     },
     "nav": {
       "home": "Inicio",
@@ -58,6 +59,8 @@
   },
   "userMenu": {
     "login": "Entrar",
+    "loginAria": "Iniciar sesión",
+    "accountAria": "Menú de cuenta",
     "defaultName": "Usuario",
     "profile": "Mi perfil",
     "admin": "Administración",
@@ -70,7 +73,8 @@
       "titleLine3": "",
       "description": "¿Si existieran alternativas reales, te unirías a ellas? Este es el pensamiento que mueve nuestra red. Nadie es conformista, simplemente no tienes opciones prácticas que apoyar.",
       "ctaRadar": "Ver qué existe ya",
-      "ctaCreate": "Lanzar una idea"
+      "ctaCreate": "Lanzar una idea",
+      "imageAlt": "Ilustración de personas construyendo juntas el puzle de Appoyo Mutuo"
     },
     "principle": {
       "line1": "“Gente sin proyectos, proyectos sin gente.",
@@ -123,23 +127,6 @@
         "chip": "Hazlo realidad"
       }
     ]
-  },
-  "puzzleHero": {
-    "areaBlurbs": {
-      "subsistencia": "Comer bien, producir y compartir comida.",
-      "vivienda": "Acceder a un hogar digno y asequible.",
-      "trabajo": "Trabajo cooperativo y autogestionado.",
-      "cuidados": "Redes de apoyo mutuo y cuidados.",
-      "educacion": "Aprender y enseñar entre nosotras.",
-      "salud": "Salud comunitaria y prevención.",
-      "ocio": "Ocio compartido y cultura libre.",
-      "comunidad": "Vínculo, barrio y tejido social."
-    },
-    "center": {
-      "label": "Tú",
-      "blurb": "El punto de partida. Todo proyecto empieza contigo.",
-      "badge": "usuario"
-    }
   },
   "projectSection": {
     "defaultLinkLabel": "Ver todas",
@@ -709,6 +696,9 @@
   },
   "errors": {
     "generic": "Algo ha salido mal. Inténtalo de nuevo.",
+    "supabaseUnreachable": "No se puede conectar con Supabase. El proyecto no responde o la URL ya no existe. Entra en el panel de Supabase, restaura el proyecto si está pausado y comprueba VITE_SUPABASE_URL en .env.local.",
+    "backendDownTitle": "Sin conexión con los datos",
+    "backendDownText": "Los proyectos no se pueden cargar porque Supabase no responde. Cuando el proyecto vuelva a estar activo, recarga esta página.",
     "notFound": "No encontrado",
     "notAuthenticated": "No has iniciado sesión",
     "notAllowed": "No tienes permiso para hacer esto",

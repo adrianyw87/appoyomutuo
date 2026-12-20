@@ -9,15 +9,21 @@ import Reveal from "@/components/Reveal";
 import { AREAS, areaMeta, contributionMeta } from "@/lib/appData";
 import { cn } from "@/lib/utils";
 import { t } from "@/lib/i18n";
+import { friendlyError } from "@/lib/friendlyError";
 
 export default function Ideas() {
   const [templates, setTemplates] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
   const [activeArea, setActiveArea] = useState("subsistencia");
 
   useEffect(() => {
     base44.entities.Template.list("-created_date", 100)
       .then(setTemplates)
+      .catch((err) => {
+        setTemplates([]);
+        setLoadError(friendlyError(err));
+      })
       .finally(() => setLoading(false));
   }, []);
 
@@ -77,6 +83,10 @@ export default function Ideas() {
             {[0, 1, 2].map((i) => (
               <div key={i} className="h-40 bg-muted animate-pulse piece-cut" />
             ))}
+          </div>
+        ) : loadError ? (
+          <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-10 text-center text-destructive">
+            {loadError}
           </div>
         ) : current.length === 0 ? (
           <div className="bg-secondary/40 border border-dashed border-border piece-cut p-10 text-center text-muted-foreground">

@@ -9,7 +9,7 @@ const STEP_META = [
   { icon: Rocket, active: true },
 ];
 
-const spring = { type: "spring", stiffness: 220, damping: 18, mass: 0.8 };
+const EASE = [0.22, 1, 0.36, 1];
 
 export default function HowItWorks() {
   const ref = useRef(null);
@@ -36,41 +36,35 @@ export default function HowItWorks() {
           strokeWidth="2.5"
           initial={{ pathLength: 0 }}
           animate={inView ? { pathLength: 1 } : {}}
-          transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+          transition={{ duration: 1.6, ease: EASE, delay: 0.25 }}
         />
       </svg>
 
       <div className="grid md:grid-cols-3 gap-10 md:gap-6 relative">
         {STEPS.map((step, i) => {
           const Icon = step.icon;
-          const scatter = [
-            { x: -28, y: -14, r: -6 },
-            { x: 0, y: -22, r: 5 },
-            { x: 28, y: -14, r: -5 },
-          ][i];
 
           return (
             <motion.div
               key={step.n}
-              initial={{ opacity: 0, x: scatter.x, y: scatter.y, rotate: scatter.r, scale: 0.9 }}
-              animate={inView ? { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 } : {}}
-              transition={{ ...spring, delay: 0.15 * i }}
+              initial={{ opacity: 0, y: 18 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.12 * i, ease: EASE }}
               className="relative flex flex-col items-center text-center"
             >
-              {/* Medallón-nodo con número */}
               <motion.div
-                initial={{ scale: 0, rotate: -12 }}
-                animate={inView ? { scale: 1, rotate: 0 } : {}}
-                transition={{ ...spring, delay: 0.25 + i * 0.18 }}
-                className={`relative w-20 h-20 grid place-items-center piece-cut mb-6 ${
+                initial={{ scale: 0.92, opacity: 0 }}
+                animate={inView ? { scale: 1, opacity: 1 } : {}}
+                transition={{ duration: 0.7, delay: 0.18 + i * 0.12, ease: EASE }}
+                className={`relative w-20 h-20 grid place-items-center rounded-2xl mb-6 ${
                   step.active
-                    ? "bg-primary text-primary-foreground"
+                    ? "bg-primary text-primary-foreground shadow-md"
                     : "bg-card text-card-foreground border border-border shadow-sm"
                 }`}
               >
                 <Icon className="w-8 h-8" />
                 <span
-                  className={`absolute -bottom-2 -right-2 min-w-7 h-7 px-1.5 grid place-items-center rounded-full font-heading text-xs font-bold piece-cut ${
+                  className={`absolute -bottom-2 -right-2 min-w-7 h-7 px-1.5 grid place-items-center rounded-full font-heading text-xs font-bold ${
                     step.active
                       ? "bg-accent text-accent-foreground"
                       : "bg-accent-soft text-accent"
@@ -79,11 +73,10 @@ export default function HowItWorks() {
                   {step.n}
                 </span>
                 {step.active && (
-                  <span className="absolute inset-0 piece-cut bg-accent/20 node-pulse" />
+                  <span className="absolute inset-0 rounded-2xl bg-accent/15 node-pulse" />
                 )}
               </motion.div>
 
-              {/* Título + descripción */}
               <h3 className="font-heading text-2xl font-bold leading-tight mb-2">
                 {step.title}
               </h3>
@@ -102,13 +95,12 @@ export default function HowItWorks() {
                 {step.chip}
               </span>
 
-              {/* conector vertical (móvil) */}
               {i < STEPS.length - 1 && (
                 <div className="md:hidden mt-6 mb-1">
                   <motion.span
                     initial={{ scaleY: 0 }}
                     animate={inView ? { scaleY: 1 } : {}}
-                    transition={{ duration: 0.4, delay: 0.2 + i * 0.3 }}
+                    transition={{ duration: 0.55, delay: 0.2 + i * 0.18, ease: EASE }}
                     className="block w-px h-8 border-l-2 border-dashed border-border origin-top"
                   />
                 </div>

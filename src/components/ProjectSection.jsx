@@ -68,7 +68,7 @@ export default function ProjectSection({ title, subtitle, to = "/radar", linkLab
           {/* marco con overflow oculto: las páginas no activas se recortan y no se cuelan */}
           <div className="overflow-hidden px-2 sm:px-4 py-10">
             <div
-              className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{ width: `${pageCount * 100}%`, transform: `translateX(-${offset}%)` }}
             >
               {pages.map((group, gi) => (

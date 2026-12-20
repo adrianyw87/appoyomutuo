@@ -10,10 +10,12 @@ import { AREAS } from "@/lib/appData";
 import { cn } from "@/lib/utils";
 import { isPublicProject } from "@/lib/moderation";
 import { t } from "@/lib/i18n";
+import { friendlyError } from "@/lib/friendlyError";
 
 export default function Radar() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
   const [view, setView] = useState("lista");
   const [activeArea, setActiveArea] = useState(() => {
     const a = new URLSearchParams(window.location.search).get("area");
@@ -23,6 +25,10 @@ export default function Radar() {
   useEffect(() => {
     base44.entities.Project.list("-created_date", 60)
       .then((data) => setProjects(data.filter(isPublicProject)))
+      .catch((err) => {
+        setProjects([]);
+        setLoadError(friendlyError(err));
+      })
       .finally(() => setLoading(false));
   }, []);
 
@@ -145,6 +151,10 @@ export default function Radar() {
                     <div key={i} className="h-52 bg-muted animate-pulse piece-cut" />
                   ))}
                 </div>
+              ) : loadError ? (
+                <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-10 text-center text-destructive">
+                  {loadError}
+                </div>
               ) : filtered.length === 0 ? (
                 <div className="bg-secondary/40 border border-dashed border-border piece-cut p-10 text-center text-muted-foreground">
                   {activeArea === "todas"
@@ -172,6 +182,10 @@ export default function Radar() {
             >
               {loading ? (
                 <div className="h-[60vh] sm:h-[68vh] bg-muted animate-pulse piece-cut" />
+              ) : loadError ? (
+                <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-10 text-center text-destructive">
+                  {loadError}
+                </div>
               ) : (
                 <>
                   <MapView projects={filtered} />

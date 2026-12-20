@@ -19,6 +19,8 @@
     --accent: 228 82% 72%;
     --accent-foreground: 228 52% 23%;
     --accent-soft: 228 100% 95%;
+    --accent-bright: 228 82% 72%;
+    --hero: 228 45% 97%;
     --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 98%;
     --border: 228 100% 88%;
@@ -47,6 +49,8 @@
     --accent: 228 82% 72%;
     --accent-foreground: 228 52% 18%;
     --accent-soft: 228 40% 25%;
+    --accent-bright: 228 82% 72%;
+    --hero: 228 40% 14%;
     --destructive: 0 62% 45%;
     --destructive-foreground: 0 0% 98%;
     --border: 228 30% 28%;
@@ -182,14 +186,14 @@
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-8px); }
   }
-  .animate-fade-up { animation: fade-up 0.6s ease-out both; }
-  .animate-fade-in { animation: fade-in 0.8s ease-out both; }
-  .animate-slide-in { animation: slide-in 0.5s ease-out both; }
-  .animate-assemble { animation: assemble 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-  .animate-drift { animation: drift 5s ease-in-out infinite; }
+  .animate-fade-up { animation: fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .animate-fade-in { animation: fade-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .animate-slide-in { animation: slide-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .animate-assemble { animation: assemble 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .animate-drift { animation: drift 6.5s ease-in-out infinite; }
 
   .node-pulse {
-    animation: pulse-node 2.4s ease-in-out infinite;
+    animation: pulse-node 3.2s ease-in-out infinite;
   }
 
   .text-balance {
@@ -202,7 +206,10 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  transition: color 0.12s ease, box-shadow 0.3s ease;
+  transition: color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ui-cta:hover {
+  transform: translateY(-1px);
 }
 .ui-cta::before {
   content: "";
@@ -213,7 +220,7 @@
   height: 0;
   background: hsl(0 0% 100%);
   clip-path: polygon(0 0, 100% 0, 0 100%);
-  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1), height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1), height 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: -1;
   pointer-events: none;
 }
@@ -237,8 +244,18 @@
   box-shadow: 0 0 0 3px hsl(var(--accent) / 0.5);
 }
 @media (prefers-reduced-motion: reduce) {
+  .ui-cta { transition: none; }
+  .ui-cta:hover { transform: none; }
   .ui-cta::before { transition: none; }
   .ui-cta:hover::before { width: 100%; height: 100%; }
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-slide-in,
+  .animate-assemble,
+  .animate-drift,
+  .node-pulse {
+    animation: none !important;
+  }
 }
 
 /* Leaflet — estética Appoyo Mutuo (navy sobre mapa Positron) */

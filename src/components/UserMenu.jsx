@@ -1,7 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
-import GoogleIcon from "@/components/GoogleIcon";
 import UserAvatar from "@/components/UserAvatar";
 import {
   DropdownMenu,
@@ -15,6 +14,12 @@ import { User as UserIcon, LogOut, Shield } from "lucide-react";
 import { isAdminUser } from "@/lib/moderation";
 import { t } from "@/lib/i18n";
 
+function goToLogin(navigate) {
+  navigate(
+    "/login?returnTo=" + encodeURIComponent(window.location.pathname + window.location.search)
+  );
+}
+
 export default function UserMenu() {
   const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
@@ -22,15 +27,17 @@ export default function UserMenu() {
   if (!isAuthenticated) {
     return (
       <button
-        onClick={() => {
-          navigate(
-            "/login?returnTo=" + encodeURIComponent(window.location.pathname + window.location.search)
-          );
-        }}
-        className="ui-cta inline-flex items-center gap-2 bg-accent text-accent-foreground px-3 py-2 rounded-md text-sm font-medium"
+        type="button"
+        onClick={() => goToLogin(navigate)}
+        aria-label={t("userMenu.loginAria")}
+        className="inline-flex items-center gap-2 rounded-full pl-1 pr-1 sm:pr-2.5 py-1 bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors duration-300"
       >
-        <GoogleIcon className="w-4 h-4" />
-        <span className="hidden sm:inline">{t("userMenu.login")}</span>
+        <span className="grid place-items-center w-8 h-8 rounded-full border border-primary-foreground/40 bg-primary-foreground/5 text-primary-foreground shrink-0">
+          <UserIcon className="w-4 h-4" aria-hidden="true" />
+        </span>
+        <span className="hidden sm:block text-sm font-medium text-primary-foreground">
+          {t("userMenu.login")}
+        </span>
       </button>
     );
   }
@@ -40,8 +47,12 @@ export default function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="inline-flex items-center gap-2 rounded-full pl-1 pr-2 py-1 bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors">
-          <UserAvatar profile={{ full_name: displayName }} name={displayName} size="sm" />
+        <button
+          type="button"
+          aria-label={t("userMenu.accountAria")}
+          className="inline-flex items-center gap-2 rounded-full pl-1 pr-1 sm:pr-2.5 py-1 bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors duration-300"
+        >
+          <UserAvatar profile={user} name={displayName} size="sm" />
           <span className="hidden sm:block max-w-[120px] truncate text-sm font-medium text-primary-foreground">
             {displayName}
           </span>

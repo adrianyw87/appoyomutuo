@@ -37,6 +37,7 @@ module.exports = {
   				foreground: 'hsl(var(--accent-foreground))',
                   soft: 'hsl(var(--accent-soft))'
   			},
+  			hero: 'hsl(var(--hero))',
   			destructive: {
   				DEFAULT: 'hsl(var(--destructive))',
   				foreground: 'hsl(var(--destructive-foreground))'

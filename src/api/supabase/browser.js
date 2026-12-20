@@ -22,3 +22,17 @@ export function getSupabase() {
   }
   return client;
 }
+
+/** Comprueba si el proyecto de Supabase responde antes de redirigir o pedir datos. */
+export async function checkSupabaseReachable() {
+  if (!url || !anonKey) return { ok: false, reason: "missing-config" };
+  try {
+    const res = await fetch(`${String(url).replace(/\/$/, "")}/auth/v1/health`, {
+      method: "GET",
+      headers: { apikey: anonKey },
+    });
+    return { ok: res.status > 0 && res.status < 500, status: res.status };
+  } catch {
+    return { ok: false, reason: "unreachable" };
+  }
+}

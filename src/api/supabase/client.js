@@ -1,5 +1,6 @@
-import { getSupabase } from "./browser";
+import { getSupabase, checkSupabaseReachable } from "./browser";
 import { ADMIN_EMAIL } from "@/lib/moderation";
+import { t } from "@/lib/i18n";
 
 class AppError extends Error {
   constructor(message, status = 400) {
@@ -58,6 +59,14 @@ function mapQuery(query = {}, { profile = false } = {}) {
   return out;
 }
 
+function toAppError(error, fallbackStatus = 400) {
+  const message = String(error?.message || error || t("errors.generic"));
+  if (/failed to fetch|networkerror|load failed/i.test(message)) {
+    return new AppError(t("errors.supabaseUnreachable"), 503);
+  }
+  return new AppError(message, error?.status || fallbackStatus);
+}
+
 function mapUser(user) {
   if (!user) return null;
   const email = user.email || "";
@@ -113,7 +122,7 @@ function createEntityApi(entityName) {
       let q = sb.from(meta.table).select("*").order(column, { ascending });
       if (limit) q = q.limit(limit);
       const { data, error } = await q;
-      if (error) throw new AppError(error.message, 400);
+      if (error) throw toAppError(error);
       return (data || []).map((row) => fromDb(row, meta));
     },
 
@@ -128,7 +137,7 @@ function createEntityApi(entityName) {
       q = q.order(column, { ascending });
       if (limit) q = q.limit(limit);
       const { data, error } = await q;
-      if (error) throw new AppError(error.message, 400);
+      if (error) throw toAppError(error);
       return (data || []).map((row) => fromDb(row, meta));
     },
 
@@ -302,19 +311,22 @@ export function createSupabaseAppClient() {
         });
         return () => subscription.unsubscribe();
       },
-      loginWithProvider(provider, returnTo = "/") {
+      async loginWithProvider(provider, returnTo = "/") {
         storeReturnTo(returnTo);
+        const health = await checkSupabaseReachable();
+        if (!health.ok) throw new AppError(t("errors.supabaseUnreachable"), 503);
         const sb = getSupabase();
         const redirectTo = `${window.location.origin}/auth/callback`;
-        sb.auth.signInWithOAuth({
+        const { error } = await sb.auth.signInWithOAuth({
           provider: provider === "google" ? "google" : provider,
           options: { redirectTo },
         });
+        if (error) throw toAppError(error, 401);
       },
       async loginViaEmailPassword(email, password) {
         const sb = getSupabase();
         const { data, error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) throw new AppError(error.message, 401);
+        if (error) throw toAppError(error, 401);
         return { access_token: data.session?.access_token };
       },
       async register({ email, password }) {
